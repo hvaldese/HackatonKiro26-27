@@ -6,7 +6,7 @@
 |---|---|---|
 | Logo como Data URL en localStorage | Funciona sin servidor y sin dependencias externas | Aumenta el tamaño del almacenamiento local |
 | Pago simulado sin pasarela | El prototipo no puede procesar pagos reales | No hay validación real de pago |
-| Validación de NIF duplicado con comparación exacta de nombre | Evita donaciones con identidad ajena sin revelar datos del RGPD | Requiere coincidencia exacta, puede rechazar variantes legítimas |
+| Validación de NIF duplicado con comparación normalizada de nombre y domicilio | Evita donaciones con identidad ajena sin revelar datos del RGPD | Requiere coincidencia sin distinguir tildes ni mayúsculas |
 | Estadísticas calculadas en cliente | Sin servidor, todo se procesa en el navegador | Puede ser lento con miles de donaciones (fuera del alcance del prototipo) |
 | Reutilizar componentes existentes | Mantiene coherencia con el resto de la aplicación | Ninguno |
 
@@ -44,14 +44,21 @@ No se añaden campos nuevos a donante ni donacion: se reutilizan los existentes.
 
 **Validación de correo**: en `dominio/donantes.js`, añadir `validarCorreo(email)` con expresión regular básica.
 
+**Normalización de texto**: en `dominio/donantes.js`, añadir `normalizarTexto(texto)` que convierte a minúsculas y quita tildes para comparaciones.
+
 **Donación pública**: nueva función en `datos/servicio.js` llamada `donarPublicamente({ donante, importe, formaPago, irrevocable, consentimiento })` que:
 1. Valida los datos del donante y la donación
 2. Busca si existe un NIF igual
-3. Si existe y el nombre coincide exactamente, añade la donación
-4. Si existe y el nombre NO coincide, rechaza con error genérico
-5. Si no existe, crea el donante y la donación
-6. Emite el certificado individual automáticamente
-7. Devuelve el certificado
+3. Si existe, normaliza nombre y domicilio del existente y del nuevo:
+   - Si ambos coinciden (sin tildes ni mayúsculas) Y el donante no está bloqueado: añade la donación
+   - Si algo no coincide O está bloqueado: rechaza con error genérico
+4. Si no existe, crea el donante y la donación
+5. El certificado usa el domicilio escrito en esta donación (no el almacenado)
+6. Guarda todo (donante si es nuevo + donación) en una sola llamada a `cambiar()` (transacción atómica)
+7. Emite el certificado individual automáticamente
+8. Devuelve el certificado
+
+NOTA: La atomicidad de `donarPublicamente()` debe probarse para garantizar que un fallo no deja el almacén en estado inconsistente.
 
 **Estadísticas**: nuevas funciones en `dominio/donaciones.js`:
 - `estadisticasEjercicio(donaciones, donantes, ejercicio)` que calcula:
@@ -63,17 +70,19 @@ No se añaden campos nuevos a donante ni donacion: se reutilizan los existentes.
 
 **Recurrencia**: reutilizar `esRecurrente()` de `dominio/deduccion.js`.
 
+**Gestión de logo**: al guardar la ficha de entidad sin elegir archivo nuevo, conservar el logo actual. Añadir botón "Quitar logo" que elimina el logo guardado.
+
 ## Interfaz
 
 **Página de donación (#/donar)**:
 - Logo centrado si existe
 - Misión en párrafo destacado si existe
 - Formulario con campos de donante + importe + forma de pago
-- Aviso destacado: "El pago es simulado. No introduzcas datos reales de tarjeta."
+- Aviso destacado: "Pago simulado: no se cobra nada"
 - Casilla de irrevocabilidad obligatoria
 - Bloque de privacidad con casilla obligatoria
 - Botón "Completar donación"
-- Al finalizar: página de confirmación con el certificado y botones "Imprimir" y "Descargar PDF"
+- Al finalizar: dentro de la misma página #/donar, mostrar confirmación con el certificado y botones "Imprimir" y "Descargar PDF" (sin redirigir a #/certificados, porque esa pantalla permite anular)
 
 **Página de impacto (#/impacto)**:
 - Título: "Impacto en [año actual]"
@@ -90,13 +99,13 @@ No se añaden campos nuevos a donante ni donacion: se reutilizan los existentes.
 ## Errores
 
 - Reutiliza `ErrorValidacion` y sistema de errores existente
-- Error genérico para NIF duplicado con nombre diferente: "No se puede procesar la donación. Verifica tus datos o contacta con la entidad."
+- Error genérico para NIF duplicado con nombre o domicilio diferente, o donante bloqueado: "No se puede procesar la donación. Verifica tus datos o contacta con la entidad."
 - Error para logo grande: "El archivo supera 200 KB. Usa una imagen más pequeña."
 - Error para formato incorrecto: "Solo se aceptan imágenes PNG o JPG."
 
 ## Seguridad y privacidad
 
-- **NIF duplicado**: NO revelar si un NIF existe en el sistema para proteger datos personales (artículo 32 LOPDGDD)
+- **NIF duplicado**: NO revelar si un NIF existe en el sistema para proteger datos personales (artículo 5.1.f del RGPD, principio de confidencialidad)
 - **Logo**: Data URL se almacena en localStorage, no se envía a ningún servidor
 - **Contacto**: el correo es visible en la página pública de donación
 - **Validación de correo**: solo formato básico, no se envían correos reales en el prototipo

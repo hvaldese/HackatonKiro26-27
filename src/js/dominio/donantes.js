@@ -1,4 +1,4 @@
-// Reglas de las personas donantes y de la ficha de la entidad.
+﻿// Reglas de las personas donantes y de la ficha de la entidad.
 import { normalizarNif, tipoDeNif } from './nif.js';
 
 export const PROVINCIAS = {
@@ -73,6 +73,16 @@ export function validarEntidad(e) {
   if (!vacio(e.telefono) && !/^\d{9}$/.test(e.telefono)) {
     errores.telefono = 'Escribe el teléfono con nueve cifras y sin espacios.';
   }
+  // Validar logo si se proporciona
+  if (e.logo && !vacio(e.logo.data)) {
+    const erroresLogo = validarLogo(e.logo);
+    Object.assign(errores, erroresLogo);
+  }
+  // Validar contacto si se proporciona
+  if (!vacio(e.contacto)) {
+    const erroresCorreo = validarCorreo(e.contacto);
+    Object.assign(errores, erroresCorreo);
+  }
   return errores;
 }
 
@@ -84,6 +94,9 @@ function normalizar(texto) {
     .toLowerCase();
 }
 
+/** Normaliza texto para comparaciones: sin tildes, en minúsculas. Exportada para uso en servicio. */
+export const normalizarTexto = normalizar;
+
 /**
  * Filtra donantes por texto de búsqueda en nombre completo.
  * No distingue tildes ni mayúsculas.
@@ -93,3 +106,65 @@ export function filtrarDonantes(donantes, busqueda) {
   const termino = normalizar(busqueda);
   return donantes.filter((d) => normalizar(nombreCompleto(d)).includes(termino));
 }
+
+/**
+ * Valida un logo para la ficha de entidad.
+ * @param {object} logo - Objeto con {data: string (Data URL), alt: string}
+ * @returns {object} Objeto de errores {logoData, logoAlt}
+ */
+export function validarLogo(logo) {
+  const errores = {};
+  if (!logo || vacio(logo.data)) {
+    return errores; // Logo es opcional
+  }
+  
+  // Validar que sea una Data URL
+  if (!logo.data.startsWith('data:image/')) {
+    errores.logoData = 'El formato del logo no es válido.';
+    return errores;
+  }
+  
+  // Validar tipo MIME
+  const tipoMime = logo.data.split(';')[0].split(':')[1];
+  if (tipoMime !== 'image/png' && tipoMime !== 'image/jpeg') {
+    errores.logoData = 'Solo se aceptan imágenes PNG o JPG.';
+  }
+  
+  // Validar tamaño (Data URL en base64, cada 4 caracteres = 3 bytes)
+  const base64 = logo.data.split(',')[1];
+  if (base64) {
+    const tamanioBytes = (base64.length * 3) / 4;
+    const tamanioKB = tamanioBytes / 1024;
+    if (tamanioKB > 200) {
+      errores.logoData = 'El archivo supera 200 KB. Usa una imagen más pequeña.';
+    }
+  }
+  
+  // Validar texto alternativo obligatorio
+  if (vacio(logo.alt)) {
+    errores.logoAlt = 'Escribe un texto alternativo para el logo.';
+  }
+  
+  return errores;
+}
+
+/**
+ * Valida un correo electrónico.
+ * @param {string} email - Correo electrónico
+ * @returns {object} Objeto de errores {contacto}
+ */
+export function validarCorreo(email) {
+  const errores = {};
+  if (vacio(email)) {
+    return errores; // Correo es opcional
+  }
+  
+  // Expresión regular básica para email
+  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regexEmail.test(email.trim())) {
+    errores.contacto = 'Escribe un correo electrónico válido.';
+  }
+  
+  return errores;
+}
+

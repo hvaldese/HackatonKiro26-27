@@ -1,4 +1,4 @@
-import { descargar, intro } from '../ui/componentes.js';
+﻿import { descargar, intro } from '../ui/componentes.js';
 import { alEnviar, bloquePrivacidad, campo, casilla, resumenErrores } from '../ui/formularios.js';
 import { html } from '../ui/html.js';
 
@@ -35,6 +35,32 @@ export function ficha(ctx) {
         ${resumenErrores}
         ${campo({ id: 'denominacion', etiqueta: 'Denominación', valor: e.denominacion, ayuda: 'El nombre completo que figura en los estatutos.' })}
         ${campo({ id: 'nif', etiqueta: 'NIF de la entidad', valor: e.nif, ayuda: 'Para la demo usa uno ficticio, por ejemplo G00000000.', clase: 'campo--corto' })}
+        
+        <fieldset>
+          <legend>Imagen y presentación (opcional)</legend>
+          <div class="campo">
+            <label for="logo">Logo de la entidad</label>
+            <p class="campo__ayuda" id="logo-ayuda">Imagen PNG o JPG, máximo 200 KB. Se mostrará en la página pública de donación.</p>
+            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg" aria-describedby="logo-ayuda logo-error">
+            <p class="campo__error" id="logo-error" hidden></p>
+            ${e.logo ? html`
+              <div class="campo__preview">
+                <img src="${e.logo.data}" alt="${e.logo.alt}" style="max-width: 200px; max-height: 100px;">
+                <p>Logo actual: ${e.logo.alt}</p>
+                <button type="button" class="boton boton--pequeno" data-quitar-logo>Quitar logo</button>
+              </div>
+            ` : ''}
+          </div>
+          <div class="campo" id="campo-logo-alt" ${!e.logo ? 'hidden' : ''}>
+            <label for="logoAlt">Texto alternativo del logo</label>
+            <p class="campo__ayuda" id="logoAlt-ayuda">Describe el logo para personas que usan lectores de pantalla.</p>
+            <input type="text" id="logoAlt" name="logoAlt" value="${e.logo?.alt ?? ''}" aria-describedby="logoAlt-ayuda logoAlt-error">
+            <p class="campo__error" id="logoAlt-error" hidden></p>
+          </div>
+          ${campo({ id: 'mision', etiqueta: 'Misión de la entidad', valor: e.mision, opcional: true, ayuda: 'Breve descripción de la labor que realiza la entidad. Se mostrará en la página pública.' })}
+          ${campo({ id: 'contacto', etiqueta: 'Correo de contacto', tipo: 'email', valor: e.contacto, opcional: true, ayuda: 'Se mostrará en la página pública para que las personas donantes puedan contactar.', autocomplete: 'email' })}
+        </fieldset>
+        
         <fieldset>
           <legend>Régimen fiscal</legend>
           ${casilla({ id: 'acogidaLey49', marcada: e.acogidaLey49, texto: 'La entidad está acogida al régimen fiscal de la Ley 49/2002', ayuda: 'Sin este requisito no se pueden emitir certificados con derecho a deducción.' })}
@@ -69,7 +95,65 @@ export function ficha(ctx) {
         </div>
       </section>`,
     montar(raiz) {
-      alEnviar(raiz.querySelector('form'), ({ consentimiento, ...datos }) => {
+      const formulario = raiz.querySelector('form');
+      const inputLogo = raiz.querySelector('#logo');
+      const campoLogoAlt = raiz.querySelector('#campo-logo-alt');
+      let logoData = e.logo ? undefined : null; // undefined = conservar, null = sin logo
+      
+      // Manejar selección de archivo de logo
+      inputLogo?.addEventListener('change', async (evento) => {
+        const [archivo] = evento.target.files;
+        if (!archivo) {
+          logoData = e.logo ? undefined : null;
+          campoLogoAlt.hidden = !e.logo;
+          return;
+        }
+        
+        // Validar tipo
+        if (!['image/png', 'image/jpeg'].includes(archivo.type)) {
+          alert('Solo se aceptan imágenes PNG o JPG.');
+          inputLogo.value = '';
+          return;
+        }
+        
+        // Validar tamaño
+        if (archivo.size > 200 * 1024) {
+          alert('El archivo supera 200 KB. Usa una imagen más pequeña.');
+          inputLogo.value = '';
+          return;
+        }
+        
+        // Leer como Data URL
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          logoData = { data: e.target.result, alt: '' };
+          campoLogoAlt.hidden = false;
+        };
+        reader.readAsDataURL(archivo);
+      });
+      
+      // Botón quitar logo
+      raiz.querySelector('[data-quitar-logo]')?.addEventListener('click', () => {
+        logoData = null;
+        raiz.querySelector('.campo__preview').remove();
+        campoLogoAlt.hidden = true;
+        inputLogo.value = '';
+      });
+      
+      alEnviar(formulario, ({ consentimiento, logoAlt, ...datos }) => {
+        // Preparar datos del logo
+        if (logoData !== undefined) {
+          if (logoData === null) {
+            datos.logo = null; // Eliminar logo
+          } else if (logoData && logoData.data) {
+            datos.logo = { data: logoData.data, alt: logoAlt || '' };
+          }
+        }
+        // Si no se seleccionó archivo pero hay texto alt, actualizar el alt del logo existente
+        else if (e.logo && logoAlt && logoAlt !== e.logo.alt) {
+          datos.logo = { ...e.logo, alt: logoAlt };
+        }
+        
         servicio.guardarEntidad(datos, consentimiento);
         ir('/');
         avisar('Ficha guardada.');
@@ -102,3 +186,4 @@ export function ficha(ctx) {
     },
   };
 }
+

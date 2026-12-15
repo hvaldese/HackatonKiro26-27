@@ -41,14 +41,15 @@ Esta especificación continúa la numeración desde el requisito 13.
 1. EL Sistema DEBERÁ proporcionar una página pública en #/donar accesible sin identificación.
 2. CUANDO se acceda a #/donar, EL Sistema DEBERÁ mostrar el logo, la misión y el contacto de la entidad SI están configurados.
 3. EL Sistema DEBERÁ solicitar nombre y apellidos (o razón social), NIF, domicilio fiscal, importe y forma de pago.
-4. CUANDO se solicite la forma de pago, EL Sistema DEBERÁ indicar claramente que el pago es simulado y NO DEBERÁ pedir datos de tarjeta ni cuenta bancaria.
+4. CUANDO se solicite la forma de pago, EL Sistema DEBERÁ mostrar el texto "Pago simulado: no se cobra nada" y NO DEBERÁ pedir datos de tarjeta ni cuenta bancaria.
 5. EL Sistema DEBERÁ exigir que se marque que la donación es irrevocable y sin contraprestación.
 6. EL Sistema DEBERÁ exigir marcar el consentimiento de protección de datos con la información básica del RGPD.
-7. SI el NIF ya existe en el sistema y el nombre coincide, ENTONCES EL Sistema DEBERÁ añadir la donación a esa ficha de donante.
-8. SI el NIF ya existe pero el nombre NO coincide, ENTONCES EL Sistema DEBERÁ rechazar la donación sin mostrar ningún dato del donante guardado.
-9. CUANDO se complete la donación, EL Sistema DEBERÁ generar y mostrar el certificado individual de forma inmediata.
-10. EL Sistema DEBERÁ permitir imprimir o descargar en PDF el certificado desde la página de confirmación.
-11. SI la entidad no está configurada o no cumple requisitos para emitir certificados, ENTONCES EL Sistema DEBERÁ informar antes de permitir donar.
+7. SI el NIF ya existe en el sistema y el nombre y el domicilio coinciden sin distinguir tildes ni mayúsculas, ENTONCES EL Sistema DEBERÁ añadir la donación a esa ficha de donante.
+8. SI el NIF ya existe pero el nombre o el domicilio NO coinciden, o el donante está bloqueado, ENTONCES EL Sistema DEBERÁ rechazar la donación con un mensaje genérico sin mostrar ningún dato del donante guardado.
+9. CUANDO se complete la donación, EL Sistema DEBERÁ generar el certificado con el domicilio escrito por la persona donante en esta donación.
+10. CUANDO se complete la donación, EL Sistema DEBERÁ mostrar el certificado individual de forma inmediata.
+11. EL Sistema DEBERÁ permitir imprimir o descargar en PDF el certificado desde la página de confirmación.
+12. SI la entidad no está configurada o no cumple requisitos para emitir certificados, ENTONCES EL Sistema DEBERÁ informar antes de permitir donar.
 
 ### Requisito 15. La ONG ve su impacto
 

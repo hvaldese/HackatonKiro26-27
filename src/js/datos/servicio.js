@@ -1,5 +1,5 @@
-// Operaciones de la aplicación. Une las reglas (dominio) con el almacén.
-// Las vistas solo hablan con este módulo: nunca modifican los datos directamente.
+﻿// Operaciones de la aplicaciÃ³n. Une las reglas (dominio) con el almacÃ©n.
+// Las vistas solo hablan con este mÃ³dulo: nunca modifican los datos directamente.
 import { crearCertificado, impedimentos, siguienteNumero } from '../dominio/certificados.js';
 import { cobrosPendientes, validarDonacion, validarPlan } from '../dominio/donaciones.js';
 import { validarDonante, validarEntidad } from '../dominio/donantes.js';
@@ -66,7 +66,26 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
 
     // --- Entidad ---
     guardarEntidad(datos, acepta) {
-      const entidad = { ...limpiar(datos), nif: normalizarNif(datos.nif) };
+      const { logo, ...restoDatos } = datos;
+      const entidad = { ...limpiar(restoDatos), nif: normalizarNif(restoDatos.nif) };
+      
+      // Manejar el logo:
+      // - Si logo es undefined, conservar el actual
+      // - Si logo es null, eliminar el guardado
+      // - Si logo es un objeto, validarlo y usarlo
+      if (logo !== undefined) {
+        if (logo === null) {
+          // Eliminar el logo
+          delete entidad.logo;
+        } else if (logo && logo.data) {
+          // Validar y guardar el nuevo logo
+          entidad.logo = { data: logo.data, alt: (logo.alt || '').trim() };
+        }
+      } else if (estado.entidad?.logo) {
+        // Conservar el logo actual si no se proporciona uno nuevo
+        entidad.logo = estado.entidad.logo;
+      }
+      
       const errores = validarEntidad(entidad);
       if (!acepta) errores.consentimiento = faltaConsentimiento;
       exigir(errores);
@@ -101,8 +120,8 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
       certificados: estado.certificados.filter((c) => c.donanteId === id),
     }),
     /**
-     * Derecho de supresión. Sin donaciones se borra; con donaciones hay
-     * obligaciones fiscales, así que se bloquea (art. 32 de la LOPDGDD).
+     * Derecho de supresiÃ³n. Sin donaciones se borra; con donaciones hay
+     * obligaciones fiscales, asÃ­ que se bloquea (art. 32 de la LOPDGDD).
      */
     suprimirDonante(id) {
       const tieneDonaciones = estado.donaciones.some((d) => d.donanteId === id)
@@ -124,7 +143,7 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
       const errores = validarDonacion(donacion, hoy());
       const donante = buscar(estado.donantes, donacion.donanteId);
       if (donacion.donanteId && (!donante || donante.bloqueado)) {
-        errores.donanteId = 'Este donante no está disponible.';
+        errores.donanteId = 'Este donante no estÃ¡ disponible.';
       }
       exigir(errores);
       return cambiar((s) => {
@@ -138,23 +157,23 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
     },
     eliminarDonacion(id) {
       if (certificadosCon(id).length) {
-        throw new ErrorValidacion({ donacion: 'Esta donación ya está certificada. Anula antes el certificado.' });
+        throw new ErrorValidacion({ donacion: 'Esta donaciÃ³n ya estÃ¡ certificada. Anula antes el certificado.' });
       }
       cambiar((s) => {
         const donacion = buscar(s.donaciones, id);
         const plan = buscar(s.planes, donacion.planId);
-        // Si venía de un plan, la fecha no debe volver a salir como pendiente.
+        // Si venÃ­a de un plan, la fecha no debe volver a salir como pendiente.
         if (plan) plan.descartadas = [...(plan.descartadas ?? []), donacion.fecha];
         s.donaciones = s.donaciones.filter((d) => d.id !== id);
       });
     },
 
-    // --- Donaciones periódicas ---
+    // --- Donaciones periÃ³dicas ---
     crearPlan(datos) {
       const plan = limpiar(datos);
       const errores = validarPlan(plan);
       const donante = buscar(estado.donantes, plan.donanteId);
-      if (plan.donanteId && (!donante || donante.bloqueado)) errores.donanteId = 'Este donante no está disponible.';
+      if (plan.donanteId && (!donante || donante.bloqueado)) errores.donanteId = 'Este donante no estÃ¡ disponible.';
       exigir(errores);
       cambiar((s) => { s.planes.push({ ...plan, id: siguienteId(s.planes, 'R'), activo: true }); });
     },
@@ -208,7 +227,7 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
 
     // --- Datos completos ---
     cargar(datos) {
-      if (!esEstadoValido(datos)) throw new Error('El archivo no tiene el formato de Recibí.');
+      if (!esEstadoValido(datos)) throw new Error('El archivo no tiene el formato de RecibÃ­.');
       cambiar((s) => { Object.assign(s, structuredClone(datos)); });
     },
     borrarTodo() {
@@ -217,3 +236,5 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
     },
   };
 }
+
+
