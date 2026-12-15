@@ -43,7 +43,7 @@ docs/       briefing y guion del pitch
 
 El proceso va de [requisitos](.kiro/specs/donaciones-certificado-fiscal/requirements.md) a [diseño](.kiro/specs/donaciones-certificado-fiscal/design.md), [tareas](.kiro/specs/donaciones-certificado-fiscal/tasks.md), código y pruebas.
 
-**Uso de IA.** La primera versión (especificaciones, código, pruebas y documentación) se generó con Claude a partir del briefing. Las tareas 12.1 a 12.4 quedan pendientes para desarrollarlas en Kiro.
+**Uso de IA.** La primera versión (especificaciones, código, pruebas y documentación) se generó con Claude a partir del briefing. Las tareas 12.2 a 12.4 quedan pendientes para desarrollarlas en Kiro.
 
 ## Accesibilidad
 

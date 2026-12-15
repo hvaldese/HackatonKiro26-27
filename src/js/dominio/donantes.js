@@ -75,3 +75,21 @@ export function validarEntidad(e) {
   }
   return errores;
 }
+
+/** Normaliza texto para búsqueda: sin tildes, en minúsculas. */
+function normalizar(texto) {
+  return String(texto ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * Filtra donantes por texto de búsqueda en nombre completo.
+ * No distingue tildes ni mayúsculas.
+ */
+export function filtrarDonantes(donantes, busqueda) {
+  if (!busqueda.trim()) return donantes;
+  const termino = normalizar(busqueda);
+  return donantes.filter((d) => normalizar(nombreCompleto(d)).includes(termino));
+}

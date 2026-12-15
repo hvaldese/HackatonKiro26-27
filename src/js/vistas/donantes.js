@@ -1,6 +1,6 @@
 import { esRecurrente } from '../dominio/deduccion.js';
 import { FORMAS_PAGO, PERIODICIDADES, totalesPorEjercicio } from '../dominio/donaciones.js';
-import { apellidosYNombre, domicilioCompleto, nombreCompleto } from '../dominio/donantes.js';
+import { apellidosYNombre, domicilioCompleto, filtrarDonantes, nombreCompleto } from '../dominio/donantes.js';
 import { ejercicioDe, euros, fechaCorta, plural } from '../dominio/formato.js';
 import { nifDePrueba, ocultarNif } from '../dominio/nif.js';
 import { barras, descargar, intro, tabla, vacio } from '../ui/componentes.js';
@@ -9,7 +9,7 @@ import { html } from '../ui/html.js';
 
 export function lista({ servicio }) {
   const anio = ejercicioDe(servicio.hoy());
-  const donantes = [...servicio.estado.donantes]
+  const todosDonantes = [...servicio.estado.donantes]
     .sort((a, b) => apellidosYNombre(a).localeCompare(apellidosYNombre(b), 'es'));
   return {
     titulo: 'Donantes',
@@ -19,18 +19,54 @@ export function lista({ servicio }) {
     'Personas y entidades que donan. El NIF se muestra incompleto en los listados para proteger los datos.',
     ['Aquí están las personas que dan dinero.', 'Pulsa un nombre para ver sus donaciones.'],
   )}
-      ${donantes.length ? tabla({
-    titulo: plural(donantes.length, 'donante', 'donantes'),
-    columnas: [{ texto: 'Nombre' }, { texto: 'NIF' }, { texto: 'Municipio' }, { texto: `Donado en ${anio}`, numero: true }, { texto: 'Situación' }],
-    filas: donantes.map((d) => {
-      const totales = totalesPorEjercicio(servicio.donacionesDe(d.id));
-      return [
-        html`<a href="#/donantes/${d.id}">${nombreCompleto(d)}</a>`, ocultarNif(d.nif), d.municipio,
-        euros(totales[anio] ?? 0),
-        d.bloqueado ? 'Datos bloqueados' : esRecurrente(totales, anio) ? html`<span class="etiqueta">Recurrente</span>` : 'Ocasional',
-      ];
-    }),
-  }) : vacio('Todavía no hay donantes.', html`<a class="boton" href="#/donantes/nuevo">Dar de alta el primero</a>`)}`,
+      ${todosDonantes.length ? html`
+        <div class="campo">
+          <label for="buscar-donante">Buscar donante</label>
+          <input type="search" id="buscar-donante" placeholder="Escribe un nombre para buscar">
+        </div>
+        <div aria-live="polite" aria-atomic="true" data-resultado></div>
+        <div data-tabla></div>
+      ` : vacio('Todavía no hay donantes.', html`<a class="boton" href="#/donantes/nuevo">Dar de alta el primero</a>`)}`,
+    montar(raiz) {
+      if (!todosDonantes.length) return;
+      
+      const campoBusqueda = raiz.querySelector('#buscar-donante');
+      const zonaResultado = raiz.querySelector('[data-resultado]');
+      const zonaTabla = raiz.querySelector('[data-tabla]');
+      
+      function renderizar(donantes) {
+        const hayResultados = donantes.length > 0;
+        const textoResultado = campoBusqueda.value.trim()
+          ? plural(donantes.length, 'resultado', 'resultados')
+          : plural(donantes.length, 'donante', 'donantes');
+        
+        zonaResultado.textContent = textoResultado;
+        
+        if (hayResultados) {
+          zonaTabla.innerHTML = tabla({
+            titulo: textoResultado,
+            columnas: [{ texto: 'Nombre' }, { texto: 'NIF' }, { texto: 'Municipio' }, { texto: `Donado en ${anio}`, numero: true }, { texto: 'Situación' }],
+            filas: donantes.map((d) => {
+              const totales = totalesPorEjercicio(servicio.donacionesDe(d.id));
+              return [
+                html`<a href="#/donantes/${d.id}">${nombreCompleto(d)}</a>`, ocultarNif(d.nif), d.municipio,
+                euros(totales[anio] ?? 0),
+                d.bloqueado ? 'Datos bloqueados' : esRecurrente(totales, anio) ? html`<span class="etiqueta">Recurrente</span>` : 'Ocasional',
+              ];
+            }),
+          });
+        } else {
+          zonaTabla.innerHTML = vacio('No se encontraron donantes con ese nombre.', '');
+        }
+      }
+      
+      campoBusqueda.addEventListener('input', () => {
+        const donantes = filtrarDonantes(todosDonantes, campoBusqueda.value);
+        renderizar(donantes);
+      });
+      
+      renderizar(todosDonantes);
+    },
   };
 }
 

@@ -1,6 +1,6 @@
-# Requisitos: donaciones con certificado fiscal
+# Requirements Document
 
-## Introducción
+## Introduction
 
 Aplicación para que una ONG registre las donaciones en dinero que recibe y emita certificados
 válidos para que las personas donantes se deduzcan la donación en el IRPF.
@@ -8,14 +8,16 @@ válidos para que las personas donantes se deduzcan la donación en el IRPF.
 Los criterios de aceptación siguen el formato EARS (CUANDO / SI / MIENTRAS … ENTONCES … DEBERÁ).
 Cada uno se cita por su número en el código de las pruebas y en `tasks.md`.
 
-## Glosario
+## Glossary
 
 - **Entidad**: la ONG que recibe el dinero y firma los certificados.
 - **Donante**: persona física o jurídica que dona.
 - **Ejercicio**: año natural.
 - **Recurrente**: quien donó en los dos ejercicios anteriores sin reducir el importe.
 
-## Núcleo obligatorio
+## Requirements
+
+### Núcleo obligatorio
 
 ### Requisito 1. Ficha de la entidad
 
@@ -33,7 +35,7 @@ Cada uno se cita por su número en el código de las pruebas y en `tasks.md`.
 2. SI el NIF, NIE o NIF de entidad tiene mal el carácter de control, ENTONCES el sistema DEBERÁ rechazarlo con un mensaje junto al campo.
 3. SI el NIF ya existe, ENTONCES el sistema DEBERÁ impedir el alta duplicada.
 4. SI el tipo de NIF no coincide con el tipo de donante, ENTONCES el sistema DEBERÁ explicarlo.
-5. *(Pendiente)* CUANDO se escriba en un buscador de la lista de donantes, el sistema DEBERÁ mostrar solo los nombres que coincidan, sin distinguir tildes ni mayúsculas.
+5. CUANDO se escriba en un buscador de la lista de donantes, el sistema DEBERÁ mostrar solo los nombres que coincidan, sin distinguir tildes ni mayúsculas.
 
 ### Requisito 3. Registro de donaciones en dinero
 

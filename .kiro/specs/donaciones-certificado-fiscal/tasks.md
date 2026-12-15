@@ -14,7 +14,7 @@
 - [x] 10. Impresión y PDF: `css/certificado.css`, `ui/pdf.js` — _Requisitos: 4.2, 5.3_
 - [x] 11. Pruebas automáticas: `tests/` — _Requisitos: 1 a 8, 9.2, 9.4, 9.5, 10.1_
 - [ ] 12. Ampliaciones
-  - [ ] 12.1 Buscador en la lista de donantes, con su prueba — _Requisitos: 2.5_
+  - [x] 12.1 Buscador en la lista de donantes, con su prueba — _Requisitos: 2.5_
   - [ ] 12.2 Filtro por forma de pago en la lista de donaciones, con su prueba — _Requisitos: 3.5_
   - [ ] 12.3 Aviso en Inicio de donantes a punto de ser recurrentes — _Requisitos: 7.4_
   - [ ] 12.4 Recorrido completo con un lector de pantalla (Narrador o NVDA) y anotar el resultado en el README — _Requisitos: 11_
