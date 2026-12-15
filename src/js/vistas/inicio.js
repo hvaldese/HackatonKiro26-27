@@ -18,6 +18,7 @@ const bienvenida = (ctx) => ({
   )}
         <div class="acciones">
           <a class="boton boton--principal" href="#/entidad">Rellenar la ficha de la entidad</a>
+          <a class="boton" href="#/donar">Ver página de donación pública</a>
           <button type="button" class="boton" data-demo>Probar con datos ficticios</button>
         </div>
       </div>
@@ -65,6 +66,7 @@ export function portada(ctx) {
           <div class="acciones">
             <a class="boton boton--principal" href="#/donaciones/nueva">Registrar donación</a>
             <a class="boton" href="#/donantes/nuevo">Dar de alta donante</a>
+            <a class="boton" href="#/donar">Página de donación pública</a>
           </div>
           <h2>Por hacer</h2>
           <ul class="pendientes">

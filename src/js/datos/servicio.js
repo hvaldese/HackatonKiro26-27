@@ -1,8 +1,8 @@
-﻿// Operaciones de la aplicaciÃ³n. Une las reglas (dominio) con el almacÃ©n.
-// Las vistas solo hablan con este mÃ³dulo: nunca modifican los datos directamente.
+// Operaciones de la aplicación. Une las reglas (dominio) con el almacén.
+// Las vistas solo hablan con este módulo: nunca modifican los datos directamente.
 import { crearCertificado, impedimentos, siguienteNumero } from '../dominio/certificados.js';
 import { cobrosPendientes, validarDonacion, validarPlan } from '../dominio/donaciones.js';
-import { validarDonante, validarEntidad } from '../dominio/donantes.js';
+import { validarDonante, validarEntidad, normalizarTexto } from '../dominio/donantes.js';
 import { ejercicioDe, hoyISO } from '../dominio/formato.js';
 import { normalizarNif } from '../dominio/nif.js';
 import { esEstadoValido, estadoVacio } from './almacen.js';
@@ -120,8 +120,8 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
       certificados: estado.certificados.filter((c) => c.donanteId === id),
     }),
     /**
-     * Derecho de supresiÃ³n. Sin donaciones se borra; con donaciones hay
-     * obligaciones fiscales, asÃ­ que se bloquea (art. 32 de la LOPDGDD).
+     * Derecho de supresión. Sin donaciones se borra; con donaciones hay
+     * obligaciones fiscales, así que se bloquea (art. 32 de la LOPDGDD).
      */
     suprimirDonante(id) {
       const tieneDonaciones = estado.donaciones.some((d) => d.donanteId === id)
@@ -143,7 +143,7 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
       const errores = validarDonacion(donacion, hoy());
       const donante = buscar(estado.donantes, donacion.donanteId);
       if (donacion.donanteId && (!donante || donante.bloqueado)) {
-        errores.donanteId = 'Este donante no estÃ¡ disponible.';
+        errores.donanteId = 'Este donante no está disponible.';
       }
       exigir(errores);
       return cambiar((s) => {
@@ -152,28 +152,141 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
         return nueva;
       });
     },
+    
+    /**
+     * Recibe una donación pública con datos del donante y del pago.
+     * Valida, busca NIF duplicado comparando nombre y domicilio normalizados,
+     * crea donante + donación si procede, y emite certificado automáticamente.
+     * @param {object} datos - {donante: {tipo, nombre, apellidos, razonSocial, nif, direccion, codigoPostal, municipio}, donacion: {importe, formaPago, fecha}, consentimientoIrrevocable: boolean, consentimientoDatos: boolean}
+     * @returns {object} {certificado, donante, donacion}
+     */
+    donarPublicamente(datos) {
+      // Validar presencia de consentimientos
+      const errores = {};
+      if (!datos.consentimientoIrrevocable) {
+        errores.consentimientoIrrevocable = 'Debes confirmar que la donación es irrevocable.';
+      }
+      if (!datos.consentimientoDatos) {
+        errores.consentimientoDatos = faltaConsentimiento;
+      }
+      
+      // Validar datos del donante
+      const donanteLimpio = limpiar(datos.donante);
+      donanteLimpio.nif = normalizarNif(donanteLimpio.nif);
+      const erroresDonante = validarDonante(donanteLimpio, []);
+      Object.keys(erroresDonante).forEach((k) => { errores[`donante.${k}`] = erroresDonante[k]; });
+      
+      // Validar datos de la donación
+      const donacionLimpia = limpiar(datos.donacion);
+      const erroresDonacion = validarDonacion({ ...donacionLimpia, donanteId: 'temporal' }, hoy());
+      delete erroresDonacion.donanteId; // No aplica aquí
+      Object.keys(erroresDonacion).forEach((k) => { errores[`donacion.${k}`] = erroresDonacion[k]; });
+      
+      exigir(errores);
+      
+      // Buscar NIF duplicado con validación de identidad
+      return cambiar((s) => {
+        const donanteExistente = s.donantes.find((d) => d.nif === donanteLimpio.nif);
+        
+        if (donanteExistente) {
+          // Verificar que nombre y domicilio coinciden (normalizado)
+          const nombreExistenteNorm = normalizarTexto(
+            donanteExistente.tipo === 'juridica' 
+              ? donanteExistente.razonSocial 
+              : `${donanteExistente.nombre} ${donanteExistente.apellidos}`
+          );
+          const nombreNuevoNorm = normalizarTexto(
+            donanteLimpio.tipo === 'juridica'
+              ? donanteLimpio.razonSocial
+              : `${donanteLimpio.nombre} ${donanteLimpio.apellidos}`
+          );
+          
+          const domicilioExistenteNorm = normalizarTexto(
+            `${donanteExistente.direccion} ${donanteExistente.codigoPostal} ${donanteExistente.municipio}`
+          );
+          const domicilioNuevoNorm = normalizarTexto(
+            `${donanteLimpio.direccion} ${donanteLimpio.codigoPostal} ${donanteLimpio.municipio}`
+          );
+          
+          if (nombreExistenteNorm !== nombreNuevoNorm || domicilioExistenteNorm !== domicilioNuevoNorm) {
+            throw new ErrorValidacion({
+              'donante.nif': 'Ya existe un donante con este NIF y datos diferentes. No se puede procesar la donación.',
+            });
+          }
+          
+          // Verificar que no esté bloqueado
+          if (donanteExistente.bloqueado) {
+            throw new ErrorValidacion({
+              'donante.nif': 'Este NIF está bloqueado. Contacta con la entidad.',
+            });
+          }
+          
+          // Usar donante existente
+          const donacion = {
+            id: siguienteId(s.donaciones, 'D'),
+            donanteId: donanteExistente.id,
+            fecha: donacionLimpia.fecha || hoy(),
+            importe: donacionLimpia.importe,
+            formaPago: donacionLimpia.formaPago,
+            irrevocable: true,
+          };
+          s.donaciones.push(donacion);
+          
+          // Emitir certificado automáticamente
+          const certificado = emitir(s, 'individual', donanteExistente.id, [donacion]);
+          
+          return { certificado, donante: donanteExistente, donacion };
+        }
+        
+        // Crear nuevo donante
+        const nuevoDonante = {
+          ...donanteLimpio,
+          id: siguienteId(s.donantes, 'P'),
+          bloqueado: false,
+          consentimiento: consentimiento(),
+        };
+        s.donantes.push(nuevoDonante);
+        
+        // Crear donación
+        const donacion = {
+          id: siguienteId(s.donaciones, 'D'),
+          donanteId: nuevoDonante.id,
+          fecha: donacionLimpia.fecha || hoy(),
+          importe: donacionLimpia.importe,
+          formaPago: donacionLimpia.formaPago,
+          irrevocable: true,
+        };
+        s.donaciones.push(donacion);
+        
+        // Emitir certificado automáticamente
+        const certificado = emitir(s, 'individual', nuevoDonante.id, [donacion]);
+        
+        return { certificado, donante: nuevoDonante, donacion };
+      });
+    },
+    
     confirmarIrrevocable(id) {
       cambiar((s) => { buscar(s.donaciones, id).irrevocable = true; });
     },
     eliminarDonacion(id) {
       if (certificadosCon(id).length) {
-        throw new ErrorValidacion({ donacion: 'Esta donaciÃ³n ya estÃ¡ certificada. Anula antes el certificado.' });
+        throw new ErrorValidacion({ donacion: 'Esta donación ya está certificada. Anula antes el certificado.' });
       }
       cambiar((s) => {
         const donacion = buscar(s.donaciones, id);
         const plan = buscar(s.planes, donacion.planId);
-        // Si venÃ­a de un plan, la fecha no debe volver a salir como pendiente.
+        // Si venía de un plan, la fecha no debe volver a salir como pendiente.
         if (plan) plan.descartadas = [...(plan.descartadas ?? []), donacion.fecha];
         s.donaciones = s.donaciones.filter((d) => d.id !== id);
       });
     },
 
-    // --- Donaciones periÃ³dicas ---
+    // --- Donaciones periódicas ---
     crearPlan(datos) {
       const plan = limpiar(datos);
       const errores = validarPlan(plan);
       const donante = buscar(estado.donantes, plan.donanteId);
-      if (plan.donanteId && (!donante || donante.bloqueado)) errores.donanteId = 'Este donante no estÃ¡ disponible.';
+      if (plan.donanteId && (!donante || donante.bloqueado)) errores.donanteId = 'Este donante no está disponible.';
       exigir(errores);
       cambiar((s) => { s.planes.push({ ...plan, id: siguienteId(s.planes, 'R'), activo: true }); });
     },
@@ -227,7 +340,7 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
 
     // --- Datos completos ---
     cargar(datos) {
-      if (!esEstadoValido(datos)) throw new Error('El archivo no tiene el formato de RecibÃ­.');
+      if (!esEstadoValido(datos)) throw new Error('El archivo no tiene el formato de Recibí.');
       cambiar((s) => { Object.assign(s, structuredClone(datos)); });
     },
     borrarTodo() {

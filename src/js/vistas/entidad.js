@@ -45,7 +45,7 @@ export function ficha(ctx) {
             <p class="campo__error" id="logo-error" hidden></p>
             ${e.logo ? html`
               <div class="campo__preview">
-                <img src="${e.logo.data}" alt="${e.logo.alt}" style="max-width: 200px; max-height: 100px;">
+                <img src="${e.logo.data}" alt="${e.logo.alt}" class="campo__preview-imagen">
                 <p>Logo actual: ${e.logo.alt}</p>
                 <button type="button" class="boton boton--pequeno" data-quitar-logo>Quitar logo</button>
               </div>
@@ -98,11 +98,16 @@ export function ficha(ctx) {
       const formulario = raiz.querySelector('form');
       const inputLogo = raiz.querySelector('#logo');
       const campoLogoAlt = raiz.querySelector('#campo-logo-alt');
+      const logoError = raiz.querySelector('#logo-error');
       let logoData = e.logo ? undefined : null; // undefined = conservar, null = sin logo
       
       // Manejar selección de archivo de logo
       inputLogo?.addEventListener('change', async (evento) => {
         const [archivo] = evento.target.files;
+        logoError.hidden = true;
+        logoError.textContent = '';
+        inputLogo.setAttribute('aria-invalid', 'false');
+        
         if (!archivo) {
           logoData = e.logo ? undefined : null;
           campoLogoAlt.hidden = !e.logo;
@@ -111,14 +116,18 @@ export function ficha(ctx) {
         
         // Validar tipo
         if (!['image/png', 'image/jpeg'].includes(archivo.type)) {
-          alert('Solo se aceptan imágenes PNG o JPG.');
+          logoError.textContent = 'Solo se aceptan imágenes PNG o JPG.';
+          logoError.hidden = false;
+          inputLogo.setAttribute('aria-invalid', 'true');
           inputLogo.value = '';
           return;
         }
         
         // Validar tamaño
         if (archivo.size > 200 * 1024) {
-          alert('El archivo supera 200 KB. Usa una imagen más pequeña.');
+          logoError.textContent = 'El archivo supera 200 KB. Usa una imagen más pequeña.';
+          logoError.hidden = false;
+          inputLogo.setAttribute('aria-invalid', 'true');
           inputLogo.value = '';
           return;
         }
@@ -152,6 +161,10 @@ export function ficha(ctx) {
         // Si no se seleccionó archivo pero hay texto alt, actualizar el alt del logo existente
         else if (e.logo && logoAlt && logoAlt !== e.logo.alt) {
           datos.logo = { ...e.logo, alt: logoAlt };
+        }
+        // Si no se cambió nada del logo, no incluirlo en datos para conservarlo
+        else if (logoData === undefined && e.logo) {
+          delete datos.logo;
         }
         
         servicio.guardarEntidad(datos, consentimiento);

@@ -17,3 +17,8 @@ inclusion: always
 - `npm test`: ejecuta las pruebas
 - `npm run datos`: vuelve a generar los datos ficticios
 - `npm run secretos`: busca claves escritas en el código
+
+## Edición de archivos en Windows
+
+- **Nunca usar Get-Content ni Set-Content**: rompen las tildes y caracteres especiales.
+- Usar siempre las herramientas de edición de archivos de Kiro (read_file, str_replace, fs_write).

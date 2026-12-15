@@ -40,6 +40,8 @@ label.boton:has(+ #restaurar:focus-visible) { outline: 3px solid var(--foco); ou
 .opcional { font-weight: 400; color: var(--texto-suave); }
 .campo__ayuda { margin: .1rem 0 .35rem; font-size: 1rem; color: var(--texto-suave); }
 .campo__error { margin: .35rem 0 0; color: var(--peligro); font-weight: 650; }
+.campo__preview { margin-top: .75rem; }
+.campo__preview-imagen { max-width: 200px; max-height: 100px; display: block; margin-bottom: .5rem; }
 .campo :is(input:not([type=checkbox]), select) {
   width: 100%; min-height: 2.75rem; margin-top: .25rem; padding: .5rem .75rem; border: 1px solid var(--borde-control);
   border-radius: 4px; background: var(--papel); color: var(--texto); font: inherit;

@@ -7,6 +7,7 @@ import { html } from './ui/html.js';
 import * as certificados from './vistas/certificados.js';
 import * as donaciones from './vistas/donaciones.js';
 import * as donantes from './vistas/donantes.js';
+import * as donar from './vistas/donar.js';
 import * as entidad from './vistas/entidad.js';
 import * as inicio from './vistas/inicio.js';
 import * as legales from './vistas/legales.js';
@@ -16,6 +17,7 @@ import * as simulador from './vistas/simulador.js';
 const RUTAS = [
   [/^\/$/, inicio.portada],
   [/^\/entidad$/, entidad.ficha],
+  [/^\/donar$/, donar.donar],
   [/^\/donantes$/, donantes.lista],
   [/^\/donantes\/nuevo$/, donantes.formulario],
   [/^\/donantes\/(P\d+)\/editar$/, donantes.formulario],
