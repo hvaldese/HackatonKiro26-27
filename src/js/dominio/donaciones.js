@@ -1,5 +1,6 @@
 // Reglas de las donaciones en dinero, puntuales y periódicas.
 import { ejercicioDe, esFechaISO, sumarMeses } from './formato.js';
+import { esRecurrente } from './deduccion.js';
 
 export const FORMAS_PAGO = {
   transferencia: 'Transferencia',
@@ -75,4 +76,56 @@ export function totalesPorEjercicio(donaciones) {
     totales[ejercicio] = (totales[ejercicio] ?? 0) + d.importe;
   });
   return totales;
+}
+
+/**
+ * Estadísticas de un ejercicio: total, donantes únicos, media, recurrentes y totales mensuales.
+ * @param {Array} donaciones - Lista de donaciones
+ * @param {Array} donantes - Lista de donantes
+ * @param {number} ejercicio - Año del ejercicio
+ * @returns {Object} Estadísticas del ejercicio
+ */
+export function estadisticasEjercicio(donaciones, donantes, ejercicio) {
+  const delEjercicio = donaciones.filter((d) => ejercicioDe(d.fecha) === ejercicio && d.irrevocable);
+  
+  const total = sumar(delEjercicio);
+  const donanteIds = new Set(delEjercicio.map((d) => d.donanteId));
+  const numeroDonantes = donanteIds.size;
+  const media = numeroDonantes > 0 ? Math.round(total / numeroDonantes) : 0;
+  
+  // Calcular recurrentes: contar cuántos donantes son recurrentes
+  const totales = totalesPorEjercicio(donaciones);
+  let recurrentes = 0;
+  for (const donanteId of donanteIds) {
+    const donante = donantes.find((d) => d.id === donanteId);
+    if (donante) {
+      // Calcular totales del donante por ejercicio
+      const totalesDonante = {};
+      donaciones
+        .filter((d) => d.donanteId === donanteId && d.irrevocable)
+        .forEach((d) => {
+          const ej = ejercicioDe(d.fecha);
+          totalesDonante[ej] = (totalesDonante[ej] ?? 0) + d.importe;
+        });
+      
+      if (esRecurrente(totalesDonante, ejercicio)) {
+        recurrentes += 1;
+      }
+    }
+  }
+  
+  // Calcular totales por mes (12 posiciones)
+  const totalesMes = Array(12).fill(0);
+  delEjercicio.forEach((d) => {
+    const mes = parseInt(d.fecha.substring(5, 7), 10) - 1; // 0-11
+    totalesMes[mes] += d.importe;
+  });
+  
+  return {
+    total,
+    numeroDonantes,
+    media,
+    recurrentes,
+    totalesMes,
+  };
 }

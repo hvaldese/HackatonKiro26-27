@@ -9,6 +9,7 @@ import * as donaciones from './vistas/donaciones.js';
 import * as donantes from './vistas/donantes.js';
 import * as donar from './vistas/donar.js';
 import * as entidad from './vistas/entidad.js';
+import * as impacto from './vistas/impacto.js';
 import * as inicio from './vistas/inicio.js';
 import * as legales from './vistas/legales.js';
 import * as modelo182 from './vistas/modelo182.js';
@@ -18,6 +19,7 @@ const RUTAS = [
   [/^\/$/, inicio.portada],
   [/^\/entidad$/, entidad.ficha],
   [/^\/donar$/, donar.donar],
+  [/^\/impacto$/, impacto.impacto],
   [/^\/donantes$/, donantes.lista],
   [/^\/donantes\/nuevo$/, donantes.formulario],
   [/^\/donantes\/(P\d+)\/editar$/, donantes.formulario],

@@ -196,7 +196,7 @@ export function donar(ctx) {
         
         // Mostrar el certificado
         contenedorConfirmacion.innerHTML = html`
-          <div role="alert" class="nota">
+          <div role="alert" class="nota no-imprimir">
             <h2 tabindex="-1" id="titulo-confirmacion">✓ Donación completada</h2>
             <p>Gracias por tu donación. Aquí tienes tu certificado fiscal:</p>
           </div>

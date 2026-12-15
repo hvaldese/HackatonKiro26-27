@@ -29,6 +29,7 @@ En el repositorio: **Settings > Pages > Deploy from a branch > main > / (root) >
 | Núcleo | Ficha de la entidad, donantes, donaciones y certificado individual imprimible | Hecho |
 | Mejoras | Certificado anual, PDF, donaciones periódicas e histórico por donante | Hecho |
 | Desafío | Simulador del IRPF con donantes recurrentes y borrador del modelo 182 | Hecho |
+| Ampliación | Página pública de donación y cuadro de mando con estadísticas | Hecho |
 
 ## Cómo está organizado
 
@@ -43,7 +44,7 @@ docs/       briefing y guion del pitch
 
 El proceso va de [requisitos](.kiro/specs/donaciones-certificado-fiscal/requirements.md) a [diseño](.kiro/specs/donaciones-certificado-fiscal/design.md), [tareas](.kiro/specs/donaciones-certificado-fiscal/tasks.md), código y pruebas.
 
-**Uso de IA.** La primera versión (especificaciones, código, pruebas y documentación) se generó con Claude a partir del briefing. Las tareas 12.2 a 12.4 quedan pendientes para desarrollarlas en Kiro.
+**Uso de IA.** La primera versión (especificaciones, código, pruebas y documentación) se generó con Claude a partir del briefing. El buscador de donantes (tarea 12.1) y el recorrido del donante público con página de donación y estadísticas (requisitos 13 a 15) se implementaron con Kiro a partir de su especificación, con revisión de Claude. Las tareas 12.2 a 12.4 quedan pendientes.
 
 ## Accesibilidad
 

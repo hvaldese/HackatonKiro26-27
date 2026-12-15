@@ -108,7 +108,7 @@ dd { margin: 0; min-width: 0; }
 .barras { margin: 0 0 1.25rem; max-width: 40rem; }
 .barras figcaption { font-weight: 650; margin-bottom: .5rem; }
 .barras dl { margin: 0; }
-.barras dl > div { display: grid; grid-template-columns: 3.5rem 1fr; gap: .75rem; padding-block: .25rem; align-items: center; }
+.barras dl > div { display: grid; grid-template-columns: 6.5rem 1fr; gap: .75rem; padding-block: .25rem; align-items: center; }
 .barras dd { display: grid; grid-template-columns: 1fr 7rem; align-items: center; gap: .75rem; }
 .barras svg { order: -1; width: 100%; height: 1rem; }
 .barras rect { fill: var(--carbon); }

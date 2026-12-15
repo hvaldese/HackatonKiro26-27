@@ -66,6 +66,7 @@ export function portada(ctx) {
           <div class="acciones">
             <a class="boton boton--principal" href="#/donaciones/nueva">Registrar donación</a>
             <a class="boton" href="#/donantes/nuevo">Dar de alta donante</a>
+            <a class="boton" href="#/impacto">Ver impacto</a>
             <a class="boton" href="#/donar">Página de donación pública</a>
           </div>
           <h2>Por hacer</h2>

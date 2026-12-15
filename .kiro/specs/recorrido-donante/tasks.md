@@ -25,18 +25,18 @@ Este plan implementa el recorrido completo del donante público, incluyendo la f
   - **Prueba**: `tests/R14-vista-donar.test.mjs` (con node --test) validando el HTML devuelto: datos de entidad presentes, aviso de pago simulado visible, rechazo de datos incompletos, certificado mostrado en confirmación dentro de #/donar, advertencia si entidad no configurada
   - _Requisito: 14.1, 14.2, 14.4, 14.10, 14.11, 14.12_
 
-- [ ] 4. Crear funciones de estadísticas en dominio
+- [x] 4. Crear funciones de estadísticas en dominio
   - **Dominio**: Añadir `estadisticasEjercicio(donaciones, donantes, ejercicio)` en `dominio/donaciones.js` que calcula total, número de donantes únicos, media, recurrentes (reutilizando `esRecurrente()` de `dominio/deduccion.js`), totales por mes (12 posiciones)
   - **Prueba**: `tests/R15-estadisticas.test.mjs` (con node --test) validando cálculo de total, donantes únicos, media, recurrentes, evolución mensual (12 meses), caso sin donaciones
   - _Requisito: 15.2, 15.3, 15.4, 15.5, 15.6, 15.7_
 
-- [ ] 5. Crear vista de impacto
+- [x] 5. Crear vista de impacto
   - **Vista**: Crear `vistas/impacto.js` con panel de estadísticas reutilizando componente `barras()` de `ui/componentes.js` para evolución mensual, tarjetas resumen para total/donantes/media/recurrentes, comparación con ejercicio anterior si existe (mostrando incremento/decremento en % y en €), tabla accesible con datos numéricos mes a mes, mensaje "Aún no hay donaciones en [año]" si no hay donaciones
   - **Ruta**: Registrar `#/impacto` en `src/js/main.js`
   - **Prueba**: `tests/R15-vista-impacto.test.mjs` (con node --test) validando el HTML devuelto: todas las estadísticas presentes, comparación con año anterior (incremento/decremento en % y €), tabla accesible con 12 filas (una por mes), mensaje cuando no hay datos, cifras en texto además de gráfico
   - _Requisito: 15.1, 15.3, 15.8, 15.9, 15.10_
 
-- [ ] 6. Enlaces desde Inicio y verificación de accesibilidad
+- [x] 6. Enlaces desde Inicio y verificación de accesibilidad
   - **Vista**: Añadir en `vistas/inicio.js` botón "Ver impacto" y enlace "Página de donación pública" a #/donar
   - **Accesibilidad**: Verificar que logo tiene `alt` descriptivo, gráficos tienen cifras en texto (componente `barras()` ya lo cumple), formularios usan `ui/formularios.js`, foco al título, funciona a 320px (tarjetas en columna, gráfico responsive), contraste WCAG 2.1 AA, mensajes de confirmación con `role="alert"`
   - **Prueba**: `tests/R13-R15-integracion.test.mjs` (con node --test) recorrido completo verificando el HTML en cada paso: configurar entidad con logo → donar desde #/donar → verificar certificado en confirmación dentro de #/donar → ver impacto en #/impacto con datos de la donación anterior
