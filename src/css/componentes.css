@@ -124,6 +124,14 @@ dd { margin: 0; min-width: 0; }
 .aviso { margin: 0; padding: .9rem 1.25rem; background: var(--carbon-fuerte); color: var(--papel); border-radius: 6px; font-weight: 650; animation: entrar .2s ease-out; }
 @keyframes entrar { from { transform: translateY(1rem); opacity: 0; } }
 
+.donar__logo { margin-bottom: 2rem; }
+.donar__logo img { max-width: 300px; max-height: 150px; display: block; }
+.donar__contacto { margin-top: 3rem; }
+
+@media print {
+  .no-imprimir { display: none !important; }
+}
+
 dialog { width: min(32rem, calc(100vw - 2rem)); padding: 1.5rem; border: 2px solid var(--carbon); border-radius: 4px; background: var(--papel); color: var(--texto); }
 dialog::backdrop { background: rgb(29 24 87 / 60%); }
 dialog h2 { margin-top: 0; }

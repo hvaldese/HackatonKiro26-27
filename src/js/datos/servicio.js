@@ -161,26 +161,28 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
      * @returns {object} {certificado, donante, donacion}
      */
     donarPublicamente(datos) {
+      const MENSAJE_RECHAZO = 'No se puede procesar la donación con estos datos. Contacta con la entidad.';
+      
       // Validar presencia de consentimientos
       const errores = {};
       if (!datos.consentimientoIrrevocable) {
-        errores.consentimientoIrrevocable = 'Debes confirmar que la donación es irrevocable.';
+        errores.irrevocable = 'Debes confirmar que la donación es irrevocable.';
       }
       if (!datos.consentimientoDatos) {
-        errores.consentimientoDatos = faltaConsentimiento;
+        errores.consentimiento = faltaConsentimiento;
       }
       
       // Validar datos del donante
       const donanteLimpio = limpiar(datos.donante);
       donanteLimpio.nif = normalizarNif(donanteLimpio.nif);
       const erroresDonante = validarDonante(donanteLimpio, []);
-      Object.keys(erroresDonante).forEach((k) => { errores[`donante.${k}`] = erroresDonante[k]; });
+      Object.assign(errores, erroresDonante);
       
       // Validar datos de la donación
       const donacionLimpia = limpiar(datos.donacion);
       const erroresDonacion = validarDonacion({ ...donacionLimpia, donanteId: 'temporal' }, hoy());
       delete erroresDonacion.donanteId; // No aplica aquí
-      Object.keys(erroresDonacion).forEach((k) => { errores[`donacion.${k}`] = erroresDonacion[k]; });
+      Object.assign(errores, erroresDonacion);
       
       exigir(errores);
       
@@ -189,6 +191,11 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
         const donanteExistente = s.donantes.find((d) => d.nif === donanteLimpio.nif);
         
         if (donanteExistente) {
+          // Verificar que no esté bloqueado
+          if (donanteExistente.bloqueado) {
+            throw new ErrorValidacion({ nif: MENSAJE_RECHAZO });
+          }
+          
           // Verificar que nombre y domicilio coinciden (normalizado)
           const nombreExistenteNorm = normalizarTexto(
             donanteExistente.tipo === 'juridica' 
@@ -209,16 +216,7 @@ export function crearServicio(almacen, { hoy = hoyISO } = {}) {
           );
           
           if (nombreExistenteNorm !== nombreNuevoNorm || domicilioExistenteNorm !== domicilioNuevoNorm) {
-            throw new ErrorValidacion({
-              'donante.nif': 'Ya existe un donante con este NIF y datos diferentes. No se puede procesar la donación.',
-            });
-          }
-          
-          // Verificar que no esté bloqueado
-          if (donanteExistente.bloqueado) {
-            throw new ErrorValidacion({
-              'donante.nif': 'Este NIF está bloqueado. Contacta con la entidad.',
-            });
+            throw new ErrorValidacion({ nif: MENSAJE_RECHAZO });
           }
           
           // Usar donante existente

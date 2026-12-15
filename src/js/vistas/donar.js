@@ -1,7 +1,9 @@
 import { FORMAS_PAGO } from '../dominio/donaciones.js';
+import { aCentimos } from '../dominio/formato.js';
+import { ErrorValidacion } from '../datos/servicio.js';
 import { hojaCertificado } from '../ui/certificado.js';
 import { intro } from '../ui/componentes.js';
-import { alEnviar, campo, casilla, desplegable, resumenErrores } from '../ui/formularios.js';
+import { alEnviar, bloquePrivacidad, campo, casilla, desplegable, resumenErrores } from '../ui/formularios.js';
 import { html } from '../ui/html.js';
 import { descargarPdf } from '../ui/pdf.js';
 
@@ -43,53 +45,53 @@ export function donar(ctx) {
   return {
     titulo: 'Donar',
     contenido: html`
-      <h1>Donar a ${entidad.denominacion}</h1>
-      
-      ${entidad.logo && html`
-        <div style="margin-bottom: 2rem;">
-          <img src="${entidad.logo.data}" alt="${entidad.logo.alt}" style="max-width: 300px; max-height: 150px;">
+      <div id="contenido-inicial">
+        <h1>Donar a ${entidad.denominacion}</h1>
+        
+        ${entidad.logo && html`
+          <div class="donar__logo">
+            <img src="${entidad.logo.data}" alt="${entidad.logo.alt}">
+          </div>
+        `}
+        
+        ${entidad.mision && html`
+          <div class="texto">
+            <p><strong>Nuestra misión:</strong> ${entidad.mision}</p>
+          </div>
+        `}
+        
+        ${intro(
+          'Gracias por tu donación. Recibirás un certificado fiscal para deducir en tu declaración de la renta.',
+          ['Muchas gracias por tu donación.', 'Te damos un papel para pagar menos impuestos.'],
+        )}
+        
+        <div class="nota" role="note">
+          <p><strong>⚠️ Pago simulado: no se cobra nada.</strong></p>
+          <p>Esta es una versión de demostración. No se realiza ningún cargo real.</p>
         </div>
-      `}
-      
-      ${entidad.mision && html`
-        <div class="texto">
-          <p><strong>Nuestra misión:</strong> ${entidad.mision}</p>
-        </div>
-      `}
-      
-      ${intro(
-        'Gracias por tu donación. Recibirás un certificado fiscal para deducir en tu declaración de la renta.',
-        ['Muchas gracias por tu donación.', 'Te damos un papel para pagar menos impuestos.'],
-      )}
-      
-      <div class="nota" role="note">
-        <p><strong>⚠️ Pago simulado: no se cobra nada.</strong></p>
-        <p>Esta es una versión de demostración. No se realiza ningún cargo real.</p>
+        
+        ${entidad.contacto && html`
+          <div class="texto donar__contacto">
+            <p><strong>¿Tienes dudas?</strong> Contacta con nosotros en <a href="mailto:${entidad.contacto}">${entidad.contacto}</a></p>
+          </div>
+        `}
       </div>
       
       <div id="formulario-donacion">
-        <form class="formulario papel papel--amarillo">
+        <form class="formulario papel">
           ${resumenErrores}
           
           <fieldset>
-            <legend>Datos personales</legend>
-            <div class="campo">
-              <label for="tipo-donante">Tipo de donante</label>
-              <div class="opciones" role="radiogroup" aria-labelledby="tipo-donante-label">
-                <label><input type="radio" name="tipo" value="fisica" checked> Persona física</label>
-                <label><input type="radio" name="tipo" value="juridica"> Entidad jurídica</label>
-              </div>
+            <legend>Quién dona</legend>
+            <div class="opciones">
+              <label><input type="radio" name="tipo" value="fisica" checked> Una persona</label>
+              <label><input type="radio" name="tipo" value="juridica"> Una empresa o entidad</label>
             </div>
-            
-            <div id="campos-fisica">
+            <div data-para="fisica">
               ${campo({ id: 'nombre', etiqueta: 'Nombre', ayuda: 'Tu nombre de pila.', autocomplete: 'given-name' })}
               ${campo({ id: 'apellidos', etiqueta: 'Apellidos', ayuda: 'Tus apellidos completos.', autocomplete: 'family-name' })}
             </div>
-            
-            <div id="campos-juridica" hidden>
-              ${campo({ id: 'razonSocial', etiqueta: 'Razón social', ayuda: 'Nombre completo de la entidad.' })}
-            </div>
-            
+            <div data-para="juridica">${campo({ id: 'razonSocial', etiqueta: 'Razón social', ayuda: 'Nombre completo de la entidad.' })}</div>
             ${campo({ id: 'nif', etiqueta: 'NIF', ayuda: 'Para la demo, usa uno ficticio.', clase: 'campo--corto', autocomplete: 'off' })}
           </fieldset>
           
@@ -102,7 +104,7 @@ export function donar(ctx) {
           
           <fieldset>
             <legend>Donación</legend>
-            ${campo({ id: 'importe', etiqueta: 'Importe', tipo: 'number', ayuda: 'Cantidad en euros. Por ejemplo: 50', inputmode: 'decimal', clase: 'campo--corto' })}
+            ${campo({ id: 'importe', etiqueta: 'Importe', ayuda: 'Cantidad en euros. Por ejemplo: 50 o 1.250,75', inputmode: 'decimal', clase: 'campo--corto' })}
             ${desplegable({ 
               id: 'formaPago', 
               etiqueta: 'Forma de pago', 
@@ -114,16 +116,13 @@ export function donar(ctx) {
           <fieldset>
             <legend>Consentimientos obligatorios</legend>
             ${casilla({ 
-              id: 'consentimientoIrrevocable', 
+              id: 'irrevocable', 
               texto: 'Confirmo que esta donación es irrevocable y no conlleva ninguna contraprestación', 
               ayuda: 'Para deducir en IRPF, la donación debe ser irrevocable y gratuita (Ley 49/2002).',
             })}
-            ${casilla({ 
-              id: 'consentimientoDatos', 
-              texto: 'He leído y acepto el tratamiento de mis datos personales para la emisión del certificado y el cumplimiento de las obligaciones fiscales', 
-              ayuda: 'La entidad guardará tus datos para emitir el certificado y presentar el modelo 182 en Hacienda.',
-            })}
           </fieldset>
+          
+          ${bloquePrivacidad(entidad.denominacion, 'He leído y acepto el tratamiento de mis datos personales para la emisión del certificado y el cumplimiento de las obligaciones fiscales.')}
           
           <div class="acciones">
             <button class="boton boton--principal">Donar ahora (simulado)</button>
@@ -134,29 +133,24 @@ export function donar(ctx) {
       <div id="confirmacion-donacion" hidden>
         <!-- El certificado se mostrará aquí tras donar -->
       </div>
-      
-      ${entidad.contacto && html`
-        <div class="texto" style="margin-top: 3rem;">
-          <p><strong>¿Tienes dudas?</strong> Contacta con nosotros en <a href="mailto:${entidad.contacto}">${entidad.contacto}</a></p>
-        </div>
-      `}
     `,
     montar(raiz) {
       const formulario = raiz.querySelector('form');
       const contenedorFormulario = raiz.querySelector('#formulario-donacion');
       const contenedorConfirmacion = raiz.querySelector('#confirmacion-donacion');
-      const camposFisica = raiz.querySelector('#campos-fisica');
-      const camposJuridica = raiz.querySelector('#campos-juridica');
+      const contenidoInicial = raiz.querySelector('#contenido-inicial');
+      const camposFisica = raiz.querySelector('[data-para="fisica"]');
+      const camposJuridica = raiz.querySelector('[data-para="juridica"]');
       const radioTipo = raiz.querySelectorAll('input[name="tipo"]');
       
       // Manejar cambio de tipo de donante
-      radioTipo.forEach((radio) => {
-        radio.addEventListener('change', () => {
-          const esFisica = raiz.querySelector('input[name="tipo"]:checked').value === 'fisica';
-          camposFisica.hidden = !esFisica;
-          camposJuridica.hidden = esFisica;
-        });
-      });
+      const alternar = () => {
+        const esFisica = raiz.querySelector('input[name="tipo"]:checked').value === 'fisica';
+        camposFisica.hidden = !esFisica;
+        camposJuridica.hidden = esFisica;
+      };
+      radioTipo.forEach((radio) => radio.addEventListener('change', alternar));
+      alternar();
       
       alEnviar(formulario, (datos) => {
         // Preparar datos según el tipo
@@ -175,8 +169,14 @@ export function donar(ctx) {
           donante.razonSocial = datos.razonSocial;
         }
         
+        // Convertir importe usando aCentimos
+        const importe = aCentimos(datos.importe);
+        if (importe === null) {
+          throw new ErrorValidacion({ importe: 'Escribe un importe válido, por ejemplo 50 o 1.250,75' });
+        }
+        
         const donacion = {
-          importe: Math.round(parseFloat(datos.importe) * 100), // Convertir a céntimos
+          importe,
           formaPago: datos.formaPago,
           fecha: servicio.hoy(),
         };
@@ -185,24 +185,27 @@ export function donar(ctx) {
         const resultado = servicio.donarPublicamente({
           donante,
           donacion,
-          consentimientoIrrevocable: datos.consentimientoIrrevocable,
-          consentimientoDatos: datos.consentimientoDatos,
+          consentimientoIrrevocable: datos.irrevocable,
+          consentimientoDatos: datos.consentimiento,
         });
         
-        // Mostrar el certificado
+        // Ocultar contenido inicial
+        contenidoInicial.hidden = true;
         contenedorFormulario.hidden = true;
         contenedorConfirmacion.hidden = false;
+        
+        // Mostrar el certificado
         contenedorConfirmacion.innerHTML = html`
-          <div role="alert" class="nota" style="margin-bottom: 2rem;">
-            <h2 style="margin-top: 0;">✓ Donación completada</h2>
+          <div role="alert" class="nota">
+            <h2 tabindex="-1" id="titulo-confirmacion">✓ Donación completada</h2>
             <p>Gracias por tu donación. Aquí tienes tu certificado fiscal:</p>
           </div>
           
-          <div class="pila" style="margin-bottom: 2rem;">
+          <div class="pila">
             ${hojaCertificado(resultado.certificado)}
           </div>
           
-          <div class="acciones">
+          <div class="acciones no-imprimir">
             <button class="boton boton--principal" data-imprimir>Imprimir certificado</button>
             <button class="boton" data-descargar-pdf>Descargar PDF</button>
             <a class="boton" href="#/">Volver al inicio</a>
@@ -213,7 +216,7 @@ export function donar(ctx) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         
         // Enfocar el título de confirmación
-        contenedorConfirmacion.querySelector('h2').focus();
+        contenedorConfirmacion.querySelector('#titulo-confirmacion').focus();
         
         // Configurar botones
         contenedorConfirmacion.querySelector('[data-imprimir]').addEventListener('click', () => {
