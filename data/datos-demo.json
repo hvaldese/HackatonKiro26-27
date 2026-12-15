@@ -1,0 +1,560 @@
+{
+  "version": 1,
+  "entidad": {
+    "denominacion": "Asociación Viento Amigo (entidad ficticia)",
+    "nif": "G00000018",
+    "direccion": "Calle Inventada, 12",
+    "codigoPostal": "50001",
+    "municipio": "Zaragoza",
+    "telefono": "900000000",
+    "finalidad": "Apoyo escolar y comedor para niñas y niños en situación de vulnerabilidad",
+    "representante": "Pilar Ejemplo Muestra",
+    "cargo": "Presidenta",
+    "acogidaLey49": true,
+    "fechaAcogida": "2019-03-01",
+    "consentimiento": {
+      "version": "1.0",
+      "fecha": "2026-12-10"
+    }
+  },
+  "donantes": [
+    {
+      "tipo": "fisica",
+      "nombre": "Lucía",
+      "apellidos": "Prueba Cierzo",
+      "razonSocial": "",
+      "nif": "99999901H",
+      "direccion": "Avenida Imaginaria, 3",
+      "codigoPostal": "50010",
+      "municipio": "Zaragoza",
+      "id": "P0001",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Andrés",
+      "apellidos": "Ficticio Moncayo",
+      "razonSocial": "",
+      "nif": "99999902L",
+      "direccion": "Calle del Boceto, 8",
+      "codigoPostal": "50500",
+      "municipio": "Tarazona",
+      "id": "P0002",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Nuria",
+      "apellidos": "Muestra Íñiguez",
+      "razonSocial": "",
+      "nif": "99999903C",
+      "direccion": "Plaza del Ensayo, 1",
+      "codigoPostal": "22001",
+      "municipio": "Huesca",
+      "id": "P0003",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Omar",
+      "apellidos": "Simulado Benali",
+      "razonSocial": "",
+      "nif": "99999904K",
+      "direccion": "Calle Maqueta, 22",
+      "codigoPostal": "44001",
+      "municipio": "Teruel",
+      "id": "P0004",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Teresa",
+      "apellidos": "Demo Peñaflor",
+      "razonSocial": "",
+      "nif": "99999905E",
+      "direccion": "Paseo del Borrador, 5",
+      "codigoPostal": "50008",
+      "municipio": "Zaragoza",
+      "id": "P0005",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Hugo",
+      "apellidos": "Modelo Garcés",
+      "razonSocial": "",
+      "nif": "99999906T",
+      "direccion": "Calle Supuesta, 17",
+      "codigoPostal": "31001",
+      "municipio": "Pamplona",
+      "id": "P0006",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Carmen",
+      "apellidos": "Hipótesis Roldán",
+      "razonSocial": "",
+      "nif": "99999907R",
+      "direccion": "Ronda del Prototipo, 40",
+      "codigoPostal": "28001",
+      "municipio": "Madrid",
+      "id": "P0007",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "fisica",
+      "nombre": "Iker",
+      "apellidos": "Plantilla Sanz",
+      "razonSocial": "",
+      "nif": "99999908W",
+      "direccion": "Calle Esquema, 9",
+      "codigoPostal": "26001",
+      "municipio": "Logroño",
+      "id": "P0008",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    },
+    {
+      "tipo": "juridica",
+      "nombre": "",
+      "apellidos": "",
+      "razonSocial": "Talleres Inexistentes del Ebro, S.L.",
+      "nif": "B00000026",
+      "direccion": "Polígono Irreal, nave 4",
+      "codigoPostal": "50197",
+      "municipio": "Zaragoza",
+      "id": "P0009",
+      "bloqueado": false,
+      "consentimiento": {
+        "version": "1.0",
+        "fecha": "2026-12-10"
+      }
+    }
+  ],
+  "donaciones": [
+    {
+      "donanteId": "P0001",
+      "fecha": "2024-05-10",
+      "importe": 20000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0001"
+    },
+    {
+      "donanteId": "P0001",
+      "fecha": "2025-05-12",
+      "importe": 30000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0002"
+    },
+    {
+      "donanteId": "P0001",
+      "fecha": "2026-05-11",
+      "importe": 45000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0003"
+    },
+    {
+      "donanteId": "P0002",
+      "fecha": "2025-11-28",
+      "importe": 6000,
+      "formaPago": "bizum",
+      "irrevocable": true,
+      "id": "D0004"
+    },
+    {
+      "donanteId": "P0002",
+      "fecha": "2026-03-02",
+      "importe": 5000,
+      "formaPago": "bizum",
+      "irrevocable": true,
+      "id": "D0005"
+    },
+    {
+      "donanteId": "P0002",
+      "fecha": "2026-11-27",
+      "importe": 10000,
+      "formaPago": "bizum",
+      "irrevocable": true,
+      "id": "D0006"
+    },
+    {
+      "donanteId": "P0003",
+      "fecha": "2024-12-01",
+      "importe": 50000,
+      "formaPago": "tarjeta",
+      "irrevocable": true,
+      "id": "D0007"
+    },
+    {
+      "donanteId": "P0003",
+      "fecha": "2025-12-02",
+      "importe": 40000,
+      "formaPago": "tarjeta",
+      "irrevocable": true,
+      "id": "D0008"
+    },
+    {
+      "donanteId": "P0003",
+      "fecha": "2026-12-01",
+      "importe": 60000,
+      "formaPago": "tarjeta",
+      "irrevocable": true,
+      "id": "D0009"
+    },
+    {
+      "donanteId": "P0004",
+      "fecha": "2026-09-15",
+      "importe": 25000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0010"
+    },
+    {
+      "donanteId": "P0005",
+      "fecha": "2024-02-14",
+      "importe": 100000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0011"
+    },
+    {
+      "donanteId": "P0005",
+      "fecha": "2025-02-14",
+      "importe": 100000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0012"
+    },
+    {
+      "donanteId": "P0005",
+      "fecha": "2026-02-13",
+      "importe": 120000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0013"
+    },
+    {
+      "donanteId": "P0006",
+      "fecha": "2025-07-01",
+      "importe": 4000,
+      "formaPago": "efectivo",
+      "irrevocable": true,
+      "id": "D0014"
+    },
+    {
+      "donanteId": "P0006",
+      "fecha": "2026-07-03",
+      "importe": 3500,
+      "formaPago": "efectivo",
+      "irrevocable": true,
+      "id": "D0015"
+    },
+    {
+      "donanteId": "P0007",
+      "fecha": "2026-04-20",
+      "importe": 7550,
+      "formaPago": "tarjeta",
+      "irrevocable": true,
+      "id": "D0016"
+    },
+    {
+      "donanteId": "P0007",
+      "fecha": "2026-10-20",
+      "importe": 7550,
+      "formaPago": "tarjeta",
+      "irrevocable": true,
+      "id": "D0017"
+    },
+    {
+      "donanteId": "P0008",
+      "fecha": "2024-06-30",
+      "importe": 15000,
+      "formaPago": "bizum",
+      "irrevocable": true,
+      "id": "D0018"
+    },
+    {
+      "donanteId": "P0008",
+      "fecha": "2025-06-30",
+      "importe": 15000,
+      "formaPago": "bizum",
+      "irrevocable": true,
+      "id": "D0019"
+    },
+    {
+      "donanteId": "P0009",
+      "fecha": "2024-11-05",
+      "importe": 150000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0020"
+    },
+    {
+      "donanteId": "P0009",
+      "fecha": "2025-11-05",
+      "importe": 180000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0021"
+    },
+    {
+      "donanteId": "P0009",
+      "fecha": "2026-11-05",
+      "importe": 200000,
+      "formaPago": "transferencia",
+      "irrevocable": true,
+      "id": "D0022"
+    },
+    {
+      "id": "D0023",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-01-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0024",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-02-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0025",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-03-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0026",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-04-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0027",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-05-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0028",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-06-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0029",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-07-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0030",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-08-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0031",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-09-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0032",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-10-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0033",
+      "donanteId": "P0007",
+      "planId": "R0001",
+      "fecha": "2026-11-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0034",
+      "donanteId": "P0002",
+      "planId": "R0002",
+      "fecha": "2026-03-12",
+      "importe": 3000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0035",
+      "donanteId": "P0002",
+      "planId": "R0002",
+      "fecha": "2026-06-12",
+      "importe": 3000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    },
+    {
+      "id": "D0036",
+      "donanteId": "P0002",
+      "planId": "R0002",
+      "fecha": "2026-09-12",
+      "importe": 3000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true
+    }
+  ],
+  "planes": [
+    {
+      "donanteId": "P0007",
+      "periodicidad": "mensual",
+      "inicio": "2026-01-15",
+      "importe": 2000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true,
+      "id": "R0001",
+      "activo": true
+    },
+    {
+      "donanteId": "P0002",
+      "periodicidad": "trimestral",
+      "inicio": "2026-03-12",
+      "importe": 3000,
+      "formaPago": "domiciliacion",
+      "irrevocable": true,
+      "id": "R0002",
+      "activo": true
+    }
+  ],
+  "certificados": [
+    {
+      "numero": "2026/0001",
+      "tipo": "individual",
+      "estado": "vigente",
+      "fechaEmision": "2026-12-01",
+      "ejercicio": 2026,
+      "donanteId": "P0004",
+      "entidad": {
+        "denominacion": "Asociación Viento Amigo (entidad ficticia)",
+        "nif": "G00000018",
+        "domicilio": "Calle Inventada, 12, 50001 Zaragoza",
+        "municipio": "Zaragoza",
+        "finalidad": "Apoyo escolar y comedor para niñas y niños en situación de vulnerabilidad",
+        "representante": "Pilar Ejemplo Muestra",
+        "cargo": "Presidenta"
+      },
+      "donante": {
+        "tipo": "fisica",
+        "nombre": "Omar Simulado Benali",
+        "nif": "99999904K",
+        "domicilio": "Calle Maqueta, 22, 44001 Teruel"
+      },
+      "donaciones": [
+        {
+          "id": "D0010",
+          "fecha": "2026-09-15",
+          "importe": 25000,
+          "formaPago": "transferencia"
+        }
+      ],
+      "total": 25000,
+      "id": "C0001"
+    },
+    {
+      "numero": "2026/0002",
+      "tipo": "anual",
+      "estado": "vigente",
+      "fechaEmision": "2026-12-01",
+      "ejercicio": 2026,
+      "donanteId": "P0005",
+      "entidad": {
+        "denominacion": "Asociación Viento Amigo (entidad ficticia)",
+        "nif": "G00000018",
+        "domicilio": "Calle Inventada, 12, 50001 Zaragoza",
+        "municipio": "Zaragoza",
+        "finalidad": "Apoyo escolar y comedor para niñas y niños en situación de vulnerabilidad",
+        "representante": "Pilar Ejemplo Muestra",
+        "cargo": "Presidenta"
+      },
+      "donante": {
+        "tipo": "fisica",
+        "nombre": "Teresa Demo Peñaflor",
+        "nif": "99999905E",
+        "domicilio": "Paseo del Borrador, 5, 50008 Zaragoza"
+      },
+      "donaciones": [
+        {
+          "id": "D0013",
+          "fecha": "2026-02-13",
+          "importe": 120000,
+          "formaPago": "transferencia"
+        }
+      ],
+      "total": 120000,
+      "id": "C0002"
+    }
+  ]
+}

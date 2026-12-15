@@ -1,0 +1,106 @@
+/* Idea visual: un talonario autocopiativo. Blanco para quien dona, amarillo para
+   la entidad y rosa para Hacienda, escrito con tinta de papel carbón. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fuentes/atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --carbon: #2b2478;
+  --carbon-fuerte: #1d1857;
+  --texto: #1c1a33;
+  --texto-suave: #4c4a68;
+  --mesa: #e6e7f0;
+  --papel: #ffffff;
+  --amarillo: #ffe98a;
+  --amarillo-papel: #fff6cf;
+  --rosa: #f9c6d7;
+  --rosa-papel: #fdeaf0;
+  --linea: #b9b8cf;
+  --borde-control: #6a6889;
+  --peligro: #a01236;
+  --foco: #2b2478;
+  --foco-halo: #ffd400;
+  --sombra: 0 1px 2px rgb(29 24 87 / 25%);
+  color-scheme: light;
+}
+
+.contraste {
+  --carbon: #ffe600; --carbon-fuerte: #ffe600; --texto: #fff; --texto-suave: #fff;
+  --mesa: #000; --papel: #000; --amarillo: #000; --amarillo-papel: #000; --rosa: #000; --rosa-papel: #000;
+  --linea: #fff; --borde-control: #fff; --peligro: #ffb3c4; --foco: #fff; --foco-halo: #ffe600; --sombra: 0 0 0 1px #fff;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { font-size: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--mesa); color: var(--texto);
+  font: 400 1.0625rem/1.55 "Atkinson Hyperlegible Next", Verdana, sans-serif;
+  overflow-wrap: break-word;
+}
+main { flex: 1; padding-block: 2rem 4rem; }
+main:focus, h1:focus, h2:focus { outline: none; }
+.ancho { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; color: var(--carbon-fuerte); }
+h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); font-weight: 750; letter-spacing: -0.015em; margin: 0 0 .75rem; }
+h2 { font-size: 1.375rem; font-weight: 700; margin: 2.5rem 0 .75rem; }
+p { margin: 0 0 1rem; max-width: 68ch; }
+a { color: var(--carbon); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: .15em; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; box-shadow: 0 0 0 7px var(--foco-halo); border-radius: 2px; }
+
+.oculto:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.saltar { position: absolute; left: 1rem; top: -6rem; z-index: 10; background: var(--papel); padding: .75rem 1rem; }
+.saltar:focus { top: 1rem; }
+
+/* Lectura fácil: cambia el texto y lo hace más grande y espaciado */
+.solo-facil { display: none; }
+.facil .solo-normal { display: none; }
+.facil .solo-facil { display: block; }
+.facil body { font-size: 1.1875rem; line-height: 1.75; }
+
+/* Cabecera */
+.cabecera { background: var(--carbon); color: #fff; }
+.contraste .cabecera { background: #000; border-bottom: 2px solid #fff; }
+.cabecera__fila { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; padding-block: .75rem; }
+.marca { display: inline-flex; align-items: center; gap: .6rem; margin-right: auto; min-height: 2.75rem; color: #fff; font-size: 1.5rem; font-weight: 750; text-decoration: none; }
+.marca__icono { width: 2rem; height: 2rem; }
+.marca__icono rect { stroke: #1d1857; stroke-width: 1; }
+.hoja-rosa { fill: #f9c6d7; } .hoja-amarilla { fill: #ffe98a; } .hoja-blanca { fill: #fff; }
+.trazo { fill: none; stroke: #2b2478; stroke-width: 3; }
+.cabecera :focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px #1d1857, 0 0 0 8px var(--foco-halo); }
+.menu ul { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.menu a { display: flex; align-items: center; min-height: 2.75rem; padding: .25rem .75rem; color: #fff; text-decoration: none; border-radius: 4px; }
+.menu a:hover { text-decoration: underline; }
+.menu a[aria-current] { background: #fff; color: #1d1857; font-weight: 700; }
+#boton-menu { display: none; }
+
+.ayudas { border-bottom: 1px solid var(--linea); background: var(--papel); }
+.ayudas .ancho { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding-block: .25rem; }
+.ayudas__panel { display: flex; flex-wrap: wrap; gap: .5rem; padding-block: .25rem; }
+
+.pie { background: var(--papel); border-top: 1px solid var(--linea); padding-block: 1.25rem; }
+.pie .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 2rem; }
+.pie p { margin: 0; }
+.pie ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.pie a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+@media (max-width: 60rem) {
+  #boton-menu { display: inline-flex; }
+  .menu { display: none; width: 100%; }
+  .menu--abierto { display: block; }
+  .menu ul { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.quieto *, .quieto *::before, .quieto *::after { animation: none !important; transition: none !important; }

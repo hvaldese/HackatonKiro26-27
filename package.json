@@ -1,0 +1,14 @@
+{
+  "name": "recibi",
+  "version": "1.0.0",
+  "description": "Donaciones en dinero y certificados fiscales para ONG (Hackathon Kiro AWS x Campus Digital FP)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node scripts/servidor.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "datos": "node scripts/generar-datos.mjs",
+    "secretos": "node scripts/buscar-secretos.mjs"
+  }
+}

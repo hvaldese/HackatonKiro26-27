@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Registra donaciones en dinero y emite certificados fiscales según la Ley 49/2002.">
+  <title>Recibí: donaciones y certificados</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/certificado.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido" id="saltar">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="ancho cabecera__fila">
+      <a class="marca" href="#/">
+        <svg class="marca__icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="hoja-rosa" x="9" y="7" width="20" height="22" rx="1.5"/>
+          <rect class="hoja-amarilla" x="6" y="5" width="20" height="22" rx="1.5"/>
+          <rect class="hoja-blanca" x="3" y="3" width="20" height="22" rx="1.5"/>
+          <path class="trazo" d="M7 15l4 4 8-9"/>
+        </svg>
+        <span>Recibí</span>
+      </a>
+      <button type="button" class="boton boton--claro" id="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#/">Inicio</a></li>
+          <li><a href="#/donaciones">Donaciones</a></li>
+          <li><a href="#/donantes">Donantes</a></li>
+          <li><a href="#/certificados">Certificados</a></li>
+          <li><a href="#/simulador">Simulador</a></li>
+          <li><a href="#/modelo-182">Modelo 182</a></li>
+          <li><a href="#/entidad">Entidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="ayudas">
+    <div class="ancho">
+      <button type="button" class="boton boton--texto" id="boton-ayudas" aria-expanded="false" aria-controls="panel-ayudas">Opciones de lectura</button>
+      <div id="panel-ayudas" class="ayudas__panel" hidden>
+        <button type="button" class="interruptor" data-ajuste="contraste" aria-pressed="false">Alto contraste</button>
+        <button type="button" class="interruptor" data-ajuste="facil" aria-pressed="false">Lectura fácil</button>
+        <button type="button" class="interruptor" data-ajuste="quieto" aria-pressed="false">Sin movimiento</button>
+        <button type="button" class="interruptor" id="boton-voz" aria-pressed="false">Leer en voz alta</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="contenido" class="ancho" tabindex="-1">
+    <noscript><p>Recibí necesita JavaScript para funcionar. Actívalo en tu navegador y vuelve a cargar la página.</p></noscript>
+  </main>
+
+  <div id="avisos" class="avisos" role="status" aria-live="polite"></div>
+
+  <footer class="pie">
+    <div class="ancho">
+      <p>Prototipo con datos ficticios. Todo se guarda solo en este navegador.</p>
+      <ul>
+        <li><a href="#/aviso-legal">Aviso legal</a></li>
+        <li><a href="#/privacidad">Política de privacidad</a></li>
+        <li><a href="#/accesibilidad">Accesibilidad</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo" aria-describedby="dialogo-texto">
+    <h2 id="dialogo-titulo"></h2>
+    <p id="dialogo-texto"></p>
+    <div class="acciones">
+      <button type="button" class="boton" id="dialogo-no">Cancelar</button>
+      <button type="button" class="boton boton--peligro" id="dialogo-si"></button>
+    </div>
+  </dialog>
+</body>
+</html>

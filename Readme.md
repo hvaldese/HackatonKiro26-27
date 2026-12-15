@@ -1,111 +1,89 @@
-<p align="center">
-  <img src="images/aws-logo.png" alt="Logotipo de AWS" height="60">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="images/cfp-logo.png" alt="Logotipo de Campus Digital FP" height="60">
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="images/apser-logo.png" alt="Logotipo de Apser" height="60">
-</p>
+# Recibí
 
-# Hackathon Kiro AWS × Campus Digital FP
+Aplicación web para que una ONG registre las donaciones en dinero que recibe y emita certificados fiscales según la Ley 49/2002. Proyecto para el Hackathon Kiro AWS × Campus Digital FP ([briefing](docs/briefing.md)).
 
-*Briefing interno*
+![Página de inicio con el total del año, las tareas pendientes y el último certificado emitido](images/inicio.png)
 
+## Arrancar
 
-## 1. El reto
+Necesitas [Node.js](https://nodejs.org) 20 o superior. No hay que instalar dependencias.
 
-### Reto: Donaciones económicas con certificado fiscal
+```bash
+npm start
+```
 
-Las ONG y entidades sociales hacen una labor enorme con recursos muy ajustados, y gran parte de su tiempo se va en tareas que la tecnología puede simplificar, como gestionar donaciones y sus certificados fiscales. En este hackathon, cada participante o pareja construye con Kiro un prototipo web funcional, siguiendo un método profesional que parte de las especificaciones.
+Abre <http://localhost:8000> y pulsa **Probar con datos ficticios**.
 
-Objetivo: aplicación para que una ONG registre las donaciones en dinero que recibe y emita certificados válidos para que las personas donantes se deduzcan la donación en el IRPF.
+Sin Node también funciona: `python -m http.server 8000` en esta carpeta. No abras `index.html` con doble clic, porque el navegador bloquea los módulos.
 
-### 2.1. Niveles del reto
+Otros comandos: `npm test` (pruebas), `npm run datos` (regenera los datos ficticios) y `npm run secretos` (busca claves en el código).
 
-| **Nivel** | **Qué significa** |
-|---|---|
-| **Núcleo obligatorio** | Lo que debe funcionar sí o sí. Está pensado para completarse en el tiempo de desarrollo. |
-| **Mejoras** | Funcionalidades que suman puntos una vez que el núcleo funciona. |
-| **Desafío** | Para quien vaya más rápido y quiera llegar más lejos. |
+## Publicar en GitHub Pages
 
-*Completa primero el núcleo obligatorio: las mejoras y el desafío solo puntúan si el núcleo funciona.*
+En el repositorio: **Settings > Pages > Deploy from a branch > main > / (root) > Save**.
 
-### 2.2. Funcionalidades
+## Qué hace
 
-#### Núcleo obligatorio
-
-- Ficha de la entidad: denominación, NIF y acogida al régimen fiscal de la Ley 49/2002.
-- Alta de donantes: nombre y apellidos o razón social, NIF y domicilio fiscal.
-- Registro de donaciones en dinero: fecha, importe y forma de pago.
-- Certificado individual de una donación en versión imprimible, con el contenido del artículo 24 de la Ley 49/2002:
-  - NIF y datos de identificación de la persona donante y de la entidad.
-  - Mención de que la entidad está incluida entre las beneficiarias del mecenazgo.
-  - Fecha e importe de la donación.
-  - Carácter irrevocable de la donación.
-
-#### Mejoras
-
-- Certificado anual que agrupe las donaciones de un ejercicio.
-- Exportación a PDF.
-- Donaciones periódicas e histórico por donante.
-
-#### Desafío
-
-- Simulador de la deducción en el IRPF según la normativa vigente, que detecte a los donantes recurrentes.
-- Exportación de los datos para el modelo 182, la declaración informativa de donativos.
-
-### 2.3. Diseño accesible y responsive
-
-Ambos requisitos son obligatorios en su nivel mínimo. Los extras suman puntos.
-
-| **Requisito** | **Mínimo obligatorio** | **Extras** |
+| Nivel | Funcionalidad | Estado |
 |---|---|---|
-| **Accesibilidad (WCAG 2.1 AA)** | Uso completo con el teclado y foco visible, contraste de 4,5:1, etiquetas en los formularios, texto alternativo en las imágenes, encabezados correctos e idioma de la página. | Comprobación con lector de pantalla, ampliación al 200 %, lectura en voz alta con la voz del navegador, alto contraste, lectura fácil y reducción del movimiento. |
-| **Diseño responsive** | Se ve correctamente en un móvil (desde 320 px) y en el escritorio, sin desplazamiento horizontal, con botones cómodos de pulsar. | Vista para tableta, y tablas y gráficos adaptados a pantallas pequeñas. |
+| Núcleo | Ficha de la entidad, donantes, donaciones y certificado individual imprimible | Hecho |
+| Mejoras | Certificado anual, PDF, donaciones periódicas e histórico por donante | Hecho |
+| Desafío | Simulador del IRPF con donantes recurrentes y borrador del modelo 182 | Hecho |
 
-*Consejo: fija los criterios mínimos de accesibilidad en una regla de proyecto (steering) de Kiro desde el principio. Así se cumplen solos en cada pantalla que generes.*
+## Cómo está organizado
 
-### 2.4. Entregables a subir a Github
+```
+.kiro/      especificaciones, steering, hooks y skill
+src/js/     dominio (reglas), datos (operaciones), ui (piezas), vistas (pantallas)
+data/       datos ficticios de la demo
+scripts/    servidor local, generador de datos y búsqueda de secretos
+tests/      pruebas automáticas, nombradas por requisito
+docs/       briefing y guion del pitch
+```
 
-1. Prototipo funcionando en local y demo en vivo, en el ordenador y en vista móvil.
-2. Carpeta de especificaciones de Kiro.
-3. Ficheros md de skills y steerings de Kiro.
-4. Scripts de procesamiento y creación del prototipo siguiendo buenas prácticas de limpieza, modularidad y seguridad (evitar contraseñas, secrets, api keys, etc.)
-   - (Opcional) Usar Github Pages o herramientas como Streamlit Cloud para publicar el prototipo creado
-5. Datos sintéticos utilizados en la demo (ficticios: sin datos personales ni NIF reales).
-6. Fichero README con las instrucciones para arrancar la aplicación y la lista de comprobación de accesibilidad y de diseño responsive.
-7. Pitch de 3 minutos: a quién ayuda, qué problema resuelve, cómo se ha construido y qué impacto tiene.
+El proceso va de [requisitos](.kiro/specs/donaciones-certificado-fiscal/requirements.md) a [diseño](.kiro/specs/donaciones-certificado-fiscal/design.md), [tareas](.kiro/specs/donaciones-certificado-fiscal/tasks.md), código y pruebas.
 
-### 2.5. Reglas comunes
+**Uso de IA.** La primera versión (especificaciones, código, pruebas y documentación) se generó con Claude a partir del briefing. Las tareas 12.1 a 12.4 quedan pendientes para desarrollarlas en Kiro.
 
-- **Desarrollo spec driven:** el proyecto se construye a partir de especificaciones (requisitos, diseño y lista de tareas) y se entrega la carpeta de especificaciones. Se valora usar reglas de proyecto (steering) para fijar convenciones, idioma y criterios de accesibilidad, y automatizaciones (hooks) para generar tests o documentación. Se permiten frameworks y librerías de código abierto.
-- **Protección de datos (RGPD, LOPDGDD y LSSI):** aviso legal y política de privacidad enlazados en todas las páginas, información básica y casilla de consentimiento sin marcar en los formularios, y solo los datos necesarios. Los textos legales pueden partir de un borrador de Kiro, indicando que son orientativos. Extras: registro de la versión aceptada, consulta/exportación/borrado de datos propios, datos ocultos parcialmente en listados y contraseñas cifradas.
-- **Datos sintéticos:** todos los datos de la demo deben ser ficticios. No se pueden usar datos personales reales ni NIF reales.
-- **Parejas:** en caso de participar por parejas, ambos miembros deben poder explicar cómo se ha construido la solución con Kiro.
+## Accesibilidad
 
-## 3. Agenda del día (15-dic · 8:30–13:30)
-
-| **Hora** | **Dur.** | **Bloque** | **Descripción** |
-|---|---|---|---|
-| **08:30–08:45** | 15 min | **Apertura** | Bienvenida institucional (Campus Digital FP + AWS + Apser). |
-| **08:45–09:00** | 15 min | **Briefing del reto** | Detalle del problema, criterios de evaluación y entregables. Recordatorio rápido de Kiro (kick-off realizado el día anterior) |
-| **09:00–12:00** | 3 h | **Desarrollo del hackathon** | Ideación, arquitectura, desarrollo de la solución, testing final, preparación de la demo |
-| **12:00–12:10** | 10 min | **Entrega soluciones** | Entrega de soluciones a Github |
-| **12:10–12:30** | 20 min | **Filtrado AWS** | Filtrado de las soluciones entregadas para seleccionar las finalistas / Sesión Apser. |
-| **12:30–12:55** | 25 min | **Presentaciones** | Soluciones finalistas presentan (2–3 min/solución: pitch) |
-| **12:55–13:10** | 15 min | **Deliberación** | El jurado evalúa las soluciones finalistas. |
-| **13:10–13:30** | 20 min | **Premios y cierre** | **Anuncio de ganadores y entrega de premios por Luis Mariano Mallada Bolea (DG de Planificación, Centros y FP). Foto de grupo** |
-
-## 4. Criterios de evaluación
-
-La evaluación ponderada se aplica a cada participante o pareja finalista sobre los entregables del punto 2.4.
-
-| **Criterio** | **Peso** | **Qué se valora** |
+| Requisito | Estado | Cómo se comprobó |
 |---|---|---|
-| **Uso de IDE y especificaciones** | 20 % | Calidad de los requisitos y del diseño, trazabilidad entre especificación y código, uso de steering, hooks y del chat de IA en todo el proceso (ver punto 2.5). |
-| **Funcionalidad** | 25 % | Que funcionen las funcionalidades del reto (incluida la validez del certificado), la robustez y la calidad del código. |
-| **Accesibilidad y diseño responsive** | 20 % | Cumplimiento de los requisitos del punto 2.3 y extras incorporados. |
-| **Protección de datos** | 10 % | Cumplimiento del requisito de protección de datos del punto 2.5 y extras incorporados. |
-| **Impacto social** | 10 % | Utilidad real para una entidad social y foco en las personas. |
-| **Presentación** | 15 % | Claridad del pitch, demo con datos realistas y respuestas al jurado. |
+| Uso con teclado y foco visible | Cumple | Registro de una donación y su certificado sin ratón, menú y diálogos |
+| Contraste de 4,5:1 | Cumple | axe-core 4.14 en 19 pantallas, y en 5 con alto contraste |
+| Etiquetas en los formularios y errores asociados | Cumple | axe-core y envío de formularios vacíos |
+| Texto alternativo, encabezados e idioma | Cumple | axe-core en 19 pantallas |
+| Ampliación al 200 % | Cumple | Ventana equivalente de 640 px, sin pérdida de contenido |
+| Alto contraste, lectura fácil y sin movimiento | Incluido | Botón «Opciones de lectura» |
+| Lectura en voz alta | Incluido, falta probar con sonido | Usa la voz del navegador |
+| Lector de pantalla | Pendiente | Tarea 12.4 |
 
-*Regla del núcleo obligatorio: la funcionalidad se valora sobre el núcleo obligatorio (hasta el 80 % de su peso). Las mejoras y el desafío completan el 20 % restante. Si el núcleo no funciona, las mejoras no puntúan.*
+Una herramienta automática no detecta todos los problemas: que axe-core dé cero errores no equivale a una auditoría completa.
+
+## Diseño responsive
+
+| Requisito | Estado | Cómo se comprobó |
+|---|---|---|
+| Sin desplazamiento horizontal desde 320 px | Cumple | 19 pantallas a 320, 820 y 1280 px |
+| Botones cómodos de pulsar (44 px) | Cumple | Medición automática en las mismas pantallas |
+| Vista para tableta | Cumple | 820 px |
+| Tablas y gráficos adaptados | Cumple | En el móvil, cada fila es una ficha |
+
+## Protección de datos
+
+Aviso legal y política de privacidad en todas las páginas, casilla sin marcar con registro de la versión aceptada, NIF oculto en los listados, y exportación, corrección y borrado o bloqueo de los datos de cada donante.
+
+No hay usuarios ni contraseñas. Los datos se guardan sin cifrar en el navegador, así que **no debe usarse con datos reales**.
+
+## Datos ficticios
+
+Las personas, domicilios y entidades de `data/datos-demo.json` son inventados. Los NIF tienen formato correcto, para que pasen la validación, pero usan rangos de prueba: `999999xx` para personas y código de provincia `00` para entidades.
+
+## Límites
+
+- El simulador es orientativo: supone que solo se dona a esta entidad y no incluye deducciones autonómicas.
+- El fichero del modelo 182 es un borrador. No se ha validado en la sede de la Agencia Tributaria.
+
+## Normativa y licencias
+
+Ley 49/2002 (artículos 16, 19, 20 y 24), Real Decreto 1270/2003 (artículo 6) y Orden EHA/3021/2007 (modelo 182). Incluye [jsPDF](src/vendor/jspdf-LICENSE.txt) (MIT) y [Atkinson Hyperlegible Next](src/fuentes/LICENSE.txt) (SIL OFL).

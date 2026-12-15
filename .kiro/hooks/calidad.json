@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "pruebas-al-guardar",
+      "description": "Ejecuta las pruebas cuando cambia el código o una prueba",
+      "trigger": "PostFileSave",
+      "matcher": "\\.m?js$",
+      "action": { "type": "command", "command": "npm test" },
+      "timeout": 60
+    },
+    {
+      "name": "buscar-secretos",
+      "description": "Comprueba que no se han escrito claves ni contraseñas",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "npm run secretos" },
+      "timeout": 30
+    }
+  ]
+}

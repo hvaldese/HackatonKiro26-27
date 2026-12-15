@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "prueba-y-trazabilidad",
+      "description": "Pide la prueba y la actualización de la especificación cuando cambia una regla",
+      "trigger": "PostFileSave",
+      "matcher": "dominio.*\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "Se ha modificado una regla de dominio. Comprueba que existe una prueba en tests/ cuyo nombre empiece por el número del requisito. Si falta, créala. Si cambia el comportamiento, actualiza requirements.md y design.md. No cambies nada más."
+      }
+    }
+  ]
+}

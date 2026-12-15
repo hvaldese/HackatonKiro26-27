@@ -1,0 +1,53 @@
+.portada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+@media (min-width: 60rem) { .portada { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4rem; } }
+.portada__hoja h2 { margin-top: .4rem; }
+
+/* Copias rosa y amarilla asomando bajo la hoja blanca */
+.pila { --paso: .55rem; position: relative; margin: 0 calc(var(--paso) * 2) calc(var(--paso) * 2) 0; max-width: 52rem; isolation: isolate; }
+.pila--grande { margin-top: 2rem; }
+.pila::before, .pila::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 2px; box-shadow: var(--sombra); }
+.pila::before { background: var(--rosa); transform: translate(calc(var(--paso) * 2), calc(var(--paso) * 2)); }
+.pila::after { background: var(--amarillo); transform: translate(var(--paso), var(--paso)); }
+
+.hoja { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); background: var(--papel); border-radius: 2px; box-shadow: var(--sombra); font-size: 1rem; }
+.hoja__matriz { display: flex; flex-direction: column; gap: .5rem; padding: 1.75rem .9rem; border-right: 3px dotted var(--linea); color: var(--carbon); font-size: .9375rem; line-height: 1.3; min-width: 0; }
+.hoja__matriz strong { font-size: 1.125rem; }
+.hoja__cuerpo { padding: clamp(1.25rem, 4vw, 2.25rem); min-width: 0; }
+.hoja__cuerpo p { margin-bottom: .8rem; }
+.hoja__titulo { margin: 0; font-size: 1.625rem; }
+.hoja__numero { color: var(--texto-suave); }
+.hoja__certifica { font-weight: 700; color: var(--carbon); }
+.hoja__importe { white-space: nowrap; }
+.hoja__tabla { width: 100%; margin-bottom: 1rem; border-collapse: collapse; }
+.hoja__tabla :is(th, td) { padding: .3rem .5rem .3rem 0; border-bottom: 1px solid var(--linea); text-align: left; }
+.hoja__tabla .numero { text-align: right; padding-right: 0; }
+.hoja__firma { margin-top: 1.5rem; }
+.hoja__firma p:first-child { padding-bottom: 3rem; }
+.hoja__anulado { padding: .6rem .8rem; border: 2px solid var(--peligro); color: var(--peligro); }
+.hoja--anulada .hoja__matriz { text-decoration: line-through; }
+@media (max-width: 40rem) {
+  .hoja { grid-template-columns: minmax(0, 1fr); }
+  .hoja__matriz { flex-direction: row; flex-wrap: wrap; gap: .25rem 1rem; padding: .9rem 1.25rem; border-right: 0; border-bottom: 3px dotted var(--linea); }
+}
+
+/* Bienvenida: las tres copias del talonario */
+.talonario { position: relative; min-height: 17rem; max-width: 26rem; width: 100%; }
+.copia { position: absolute; width: 78%; height: 12rem; padding: 1rem; display: flex; align-items: flex-end; border-radius: 2px; box-shadow: var(--sombra); font-weight: 700; color: var(--carbon); }
+.copia--rosa { background: var(--rosa); left: 20%; top: 5rem; }
+.copia--amarilla { background: var(--amarillo); left: 10%; top: 2.5rem; }
+.copia--blanca { background: var(--papel); left: 0; top: 0; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 650; }
+.copia strong { font-size: 1.375rem; }
+
+/* Impresión: solo la hoja, en blanco y negro */
+@media print {
+  @page { size: A4; margin: 18mm; }
+  :root, .contraste { --texto: #000; --texto-suave: #000; --carbon: #000; --carbon-fuerte: #000; --papel: #fff; --mesa: #fff; --linea: #777; --sombra: none; }
+  body { display: block; background: #fff; font-size: 11pt; }
+  .cabecera, .ayudas, .pie, .avisos, .saltar, .no-imprimir, .acciones { display: none !important; }
+  main, .ancho { max-width: none; padding: 0; }
+  .pila { margin: 0; max-width: none; }
+  .pila::before, .pila::after, .hoja__matriz { display: none; }
+  .hoja { display: block; font-size: 11pt; box-shadow: none; }
+  .hoja__cuerpo { padding: 0; }
+  .hoja__firma, .hoja__tabla tr { break-inside: avoid; }
+}
